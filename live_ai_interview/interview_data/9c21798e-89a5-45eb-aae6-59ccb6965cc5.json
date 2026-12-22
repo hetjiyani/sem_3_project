@@ -1,0 +1,33 @@
+{
+    "resume": "32ab2ddf-8ef9-4b8e-aea3-657bc014ee5e.json",
+    "answers": [
+        {
+            "question": "How would you explain the difference between REST API development and building internal database queries using SQL?",
+            "answer": "REST API development handles communication between applications, while SQL queries directly retrieve, insert, update, and manage data within a database."
+        },
+        {
+            "question": "Can you describe a time when you had to fix a bug in an automated data pipeline that was affecting several client reports?",
+            "answer": "Hello hi hi how are you thank you"
+        },
+        {
+            "question": "Why is it important to write clear documentation for the code you build, even if your team already knows how it works?",
+            "answer": "Hello thank you for judging much"
+        }
+    ],
+    "feedback": {
+        "overall_score": 1,
+        "communication": "The candidate failed to provide substantive answers to technical and behavioral questions, resorting to greetings and non-sequiturs instead of demonstrating communication skills.",
+        "technical_knowledge": "While the resume indicates strong backend experience with Python, SQL, and microservices, the candidate could not articulate fundamental differences between REST APIs and SQL queries or explain the value of documentation.",
+        "resume_alignment": "There is a significant misalignment; the resume details complex achievements in optimizing logistics pipelines and refactoring legacy systems, but the interview responses contradict this experience by showing no ability to discuss technical challenges or project outcomes.",
+        "strengths": [
+            "Possesses relevant professional experience at major companies (Embark, MarketSmart)",
+            "Resume demonstrates specific metrics of success (e.g., 38% response time reduction)"
+        ],
+        "improvements": [
+            "Must improve verbal communication and ability to articulate thoughts under pressure",
+            "Needs to practice answering behavioral questions with the STAR method",
+            "Should review foundational concepts regarding API design and documentation best practices"
+        ],
+        "final_suggestion": "The candidate has a strong technical background on paper but requires immediate coaching on interview delivery. Recommend a second round only if they can demonstrate basic competency in explaining technical concepts clearly."
+    }
+}

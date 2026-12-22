@@ -1,0 +1,44 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "What is the difference between a class and an object in Object-Oriented Programming?",
+            "answer": "Class is the blueprint of the code and object oriented program is used to  Basically there is concept in object ordering the programming like inheritance website  Inheritance abstraction polymorphism and capsulation this all stuff is used to hide the data from the user  And it is also used to maintain the security  And it is used  Used in function also in overriding  And that there is an inheritance there is parents class relation abstraction I don't know polymorphism will be till month Hi how are you bye"
+        },
+        {
+            "question": "How do you explain Data Structures and Algorithms to someone who has never studied computer science before?",
+            "answer": "Data structure and algorithm is used in code and it helps to decrease the time complexity of code and is also used to store the data in the backend and it really increases the speed of code it increases the execution speed of code  And  We can store different type of data  Like we can  Dictionary enlist in array we can store in items and things like that and we can also solve complex position using it"
+        },
+        {
+            "question": "What is the difference between SQL and NoSQL databases, and which one would you choose for a project that needs fast document storage?",
+            "answer": "No SQL is basically using  And SQL using my college  Sql plus it stores the data in the table form and non SQL do not store data in table form and its store in non-structured way in no no school and if you talk about the speed then SQL is much faster than non-sql because it stored data in the table form"
+        }
+    ],
+    "feedback": {
+        "overall_score": 62,
+        "score_breakdown": {
+            "technical_knowledge": 14,
+            "answer_correctness": 10,
+            "problem_solving": 8,
+            "communication": 5,
+            "resume_alignment": 9,
+            "confidence_clarity": 3
+        },
+        "communication": "The candidate struggles with articulating thoughts clearly. The answer to Question 1 is incoherent and contains significant grammatical errors, making it difficult to extract the core meaning. While they mention key terms like inheritance and encapsulation, the explanation lacks structure and logical flow. This impacts the ability to convey technical concepts effectively.",
+        "technical_knowledge": "The candidate demonstrates a basic understanding of OOP concepts (Class vs Object) but fails to define them accurately or distinguish between them clearly. They conflate 'object-oriented programming' with 'inheritance'. For DSA, they correctly identify the purpose (efficiency/storage) but lack depth on specific structures. Regarding SQL vs NoSQL, they have a fundamental misconception: they claim SQL is faster for document storage and that NoSQL uses tables, which is incorrect. However, they do recognize the table vs non-table distinction.",
+        "resume_alignment": "The candidate's resume highlights strong academic achievements (Top 5 in Java tests, Top 10 in FEE) and a solid grasp of OOP concepts, yet their interview performance contradicts this. The LeetCode achievement suggests algorithmic practice, but the explanation for DSA is superficial. The confusion on SQL/NoSQL indicates a gap in database theory despite listing it as a skill.",
+        "strengths": [
+            "Strong academic record with high rankings in competitive programming and coding tests.",
+            "Demonstrates awareness of core OOP concepts like inheritance, encapsulation, and polymorphism.",
+            "Shows interest in AI and has relevant project experience (Resume Analysis Platform).",
+            "Basic understanding that DSA improves code efficiency."
+        ],
+        "improvements": [
+            "Improve communication skills; practice explaining technical concepts simply without jargon overload.",
+            "Clarify fundamental database concepts: SQL is for structured/tabular data, while NoSQL is often used for unstructured/document data.",
+            "Focus on defining terms precisely rather than listing keywords.",
+            "Review basic DSA structures (Arrays, Lists, Hash Maps) and their specific use cases."
+        ],
+        "final_suggestion": "This candidate has the potential to be a strong developer given their excellent coding test scores and academic standing. However, they need significant work on communication skills and foundational database theory before being considered ready for an entry-level role. I recommend focusing on interview preparation techniques that emphasize clear, structured explanations and revisiting basic data structure definitions."
+    }
+}

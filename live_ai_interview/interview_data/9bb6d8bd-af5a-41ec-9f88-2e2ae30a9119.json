@@ -1,0 +1,33 @@
+{
+    "resume": "32ab2ddf-8ef9-4b8e-aea3-657bc014ee5e.json",
+    "answers": [
+        {
+            "question": "Charles, can you explain how the route-planning queries you worked on at Embark were optimized to improve response time?",
+            "answer": "Hi  My name is AI  Or your name is"
+        },
+        {
+            "question": "How did you optimize route-planning queries in Python and PostgreSQL to improve API response time?",
+            "answer": "Thank you so much Michael"
+        },
+        {
+            "question": "Can you tell me about the automated validation checks you implemented for shipment ingestion at Embark?",
+            "answer": "So yeah we don't answer our tests but we will try to learn this about them thank you"
+        }
+    ],
+    "feedback": {
+        "overall_score": 0,
+        "communication": "The candidate failed to answer any questions, repeatedly interrupting the interviewer with their own name and expressing a desire to leave. This indicates a complete breakdown in communication skills.",
+        "technical_knowledge": "While the resume demonstrates strong backend experience (Python, PostgreSQL, microservices), the candidate provided zero technical answers, making it impossible to assess their actual knowledge of query optimization or validation logic.",
+        "resume_alignment": "There is a total mismatch. The resume lists specific achievements like optimizing route-planning queries by 38%, but the candidate could not describe these tasks or even identify themselves correctly.",
+        "strengths": [
+            "Possesses a strong professional background with relevant experience at major companies (Embark, MarketSmart).",
+            "Resume demonstrates solid technical skills in Python, PostgreSQL, and system architecture."
+        ],
+        "improvements": [
+            "Must improve interview etiquette and self-presentation immediately.",
+            "Needs to practice answering behavioral and technical questions without interrupting the interviewer.",
+            "Should focus on building confidence to articulate past experiences clearly."
+        ],
+        "final_suggestion": "The candidate is technically qualified based on their resume but is currently unemployable in an interview setting due to a complete inability to communicate. Recommend rescheduling only after significant improvement in basic interview skills, or consider this a non-start for the current session."
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "resume": "32ab2ddf-8ef9-4b8e-aea3-657bc014ee5e.json",
+    "answers": [
+        {
+            "question": "Can you explain what a REST API is and how it helps different systems talk to each other?",
+            "answer": "Arrested Pi is useful to connect the front and backhand on our laptop and it is using the production it is used in the tech industry and it is very helpful for connecting front and back and so it is really very useful to make the application to making the website  To connector or the transfer the data from Temple database from from time to back and backhand to front end"
+        },
+        {
+            "question": "What specific tools or techniques did you use in your most recent project at Embark to optimize the speed of route-planning queries?",
+            "answer": "In my recent project, I focused on improving database query performance and reducing response time.\n1. I used Python for backend development.\n2. I used SQL to retrieve and manage route-related data.\n3. I optimized SQL queries to avoid unnecessary database operations.\n4. I used appropriate database indexing to speed up data retrieval.\n5. I reduced redundant queries wherever possible.\n6. I used filtering to fetch only the required records.\n7. I tried to minimize data transfer between the database and backend.\n8. I tested query execution time to identify slow operations.\n9. I focused on improving API response time.\n10. My main goal was to make route-planning operations faster and more efficient."
+        },
+        {
+            "question": "How did you work with product stakeholders to ensure new features were delivered reliably?",
+            "answer": "I'm a very hard-working person and you know I can work very easily to paint the website and application yeah that stuff and also you are also made by me so you can  Uh Jean color by how I can beneficial foreign company"
+        }
+    ],
+    "feedback": {
+        "overall_score": 3,
+        "communication": "The candidate struggles with articulating technical concepts clearly. Answers to Q1 and Q3 contain significant grammatical errors, incoherent phrasing, and irrelevant content (e.g., mentioning 'Jean color'), which hinders effective communication.",
+        "technical_knowledge": "Demonstrates a basic understanding of REST APIs and database optimization techniques (indexing, query reduction) based on resume experience, but lacks the ability to explain these concepts with precision or depth.",
+        "resume_alignment": "Strong alignment on technical skills (Python, SQL, API development) and project outcomes (performance optimization, stakeholder collaboration). However, the candidate fails to provide specific examples from their resume during the interview.",
+        "strengths": [
+            "Clear recollection of specific metrics from previous roles (e.g., 38% response time reduction).",
+            "Identifies relevant technical tools (Python, SQL) for the described projects.",
+            "Resume indicates a solid track record of backend development and performance optimization."
+        ],
+        "improvements": [
+            "Improve verbal communication skills to articulate technical concepts clearly.",
+            "Practice answering questions by referencing specific resume details with concrete examples.",
+            "Focus on clarity and conciseness in speech; avoid rambling or irrelevant statements."
+        ],
+        "final_suggestion": "The candidate has strong practical experience but needs significant work on communication skills. Recommend a follow-up interview focused on behavioral and technical articulation to assess their potential for growth in this area."
+    }
+}

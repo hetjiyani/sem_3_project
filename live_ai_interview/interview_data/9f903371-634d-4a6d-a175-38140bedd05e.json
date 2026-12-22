@@ -1,0 +1,41 @@
+{
+  "session_id": "9f903371-634d-4a6d-a175-38140bedd05e",
+  "created_at": "2026-12-19 21:18:21",
+  "resume_file": "C:\\Users\\HET JIYANI\\OneDrive\\Desktop\\sem_3_project\\resume\\extracted_data\\32ab2ddf-8ef9-4b8e-aea3-657bc014ee5e.json",
+  "answers": [
+    {
+      "question": "Could you walk me through the specific optimizations you implemented at Embark to reduce API response time by 38% in your route-planning queries, and how did you validate that these changes met the reliability requirements for processing 12k shipment events daily?",
+      "answer": "Uh optimization and API this is how we are going to correctly prevent"
+    },
+    {
+      "question": "Could you elaborate on the specific architectural or algorithmic strategies you employed at Embark to achieve that 38% reduction in route-planning query time, and what trade-offs did you consider when optimizing for peak operations?",
+      "answer": "Uh yeah this is the API baby"
+    },
+    {
+      "question": "Can you describe a specific instance where you had to make a critical technical decision between Python and Java at Embark or MarketSmart, and what factors influenced your choice?",
+      "answer": "Yeah actually we are designing our project and  Right now we are facing this problem and yeah  Uh it will only  It is not recycled it's reusing"
+    }
+  ],
+  "completed": true,
+  "feedback": {
+    "overall_score": 15,
+    "communication": "The candidate struggles significantly with articulating technical details, frequently using filler words ('uh', 'yeah') and failing to provide concrete examples. Responses are vague and lack the structure expected for a professional interview.",
+    "technical_knowledge": "While the resume lists strong skills (Python, Java, SQL), the candidate fails to demonstrate practical knowledge during Q1 and Q2, offering no specific architectural strategies or data points. The answer to Q3 is incoherent and does not address the core question about language selection factors.",
+    "resume_alignment": "The candidate's resume highlights significant achievements (38% time reduction, 21% precision increase), but the interview performance contradicts this by failing to explain how these results were achieved. The disconnect between the resume's claims and the vague answers suggests a lack of preparation or understanding.",
+    "strengths": [
+      "Has relevant professional experience at major companies (Embark, MarketSmart) with quantifiable achievements on paper.",
+      "Possesses a clear educational background from a reputable institution."
+    ],
+    "improvements": [
+      "Must practice answering behavioral and technical questions using the STAR method (Situation, Task, Action, Result).",
+      "Needs to eliminate filler words and speak more directly about specific technologies and algorithms used.",
+      "Should prepare concrete examples for every claim made on their resume before the interview begins."
+    ],
+    "better_answer_tips": [
+      "For Q1: Describe the specific indexing strategy or query optimization technique used (e.g., adding a composite index, changing from N+1 queries to a single optimized JOIN).",
+      "For Q2: Explicitly state the algorithm chosen (e.g., Dijkstra's vs. A*) and mention trade-offs like memory usage versus execution speed.",
+      "For Q3: Provide a real scenario where you weighed performance, ecosystem maturity, or team expertise when choosing between Python and Java."
+    ],
+    "final_suggestion": "The candidate has impressive resume credentials but requires intensive coaching on communication skills and technical articulation. They must practice explaining complex systems simply and confidently without hesitation to be considered for this role."
+  }
+}

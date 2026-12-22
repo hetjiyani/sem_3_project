@@ -1,0 +1,34 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "Can you explain the difference between a class and an object in Java?",
+            "answer": "Class is the blueprint of the code and object  Uh is the set of data store"
+        },
+        {
+            "question": "How does your Python project use AI models to analyze resumes?",
+            "answer": "There is a queen model behind the backhand and which can analyze the image and extract all the information from the resume and  It's stored in the back end on the database and according to that  Uh that data is useful to extract more information and use that  Models to evaluate the resume scoring  And yeah that's tough"
+        },
+        {
+            "question": "What are some common data structures or algorithms that your recent projects would have used?",
+            "answer": "I used  Binary search binary tree  Test map and extra extra so on and graph and DP"
+        }
+    ],
+    "feedback": {
+        "overall_score": 2,
+        "communication": "The candidate struggles with articulating technical concepts clearly. Phrases like 'Uh is the set of data store' and 'There is a queen model behind the backhand' indicate significant difficulty in expressing thoughts coherently during an interview.",
+        "technical_knowledge": "Demonstrates basic awareness of Java OOPs concepts but lacks precision. The explanation of AI models appears to be a misunderstanding of how they function (likely confusing OCR with backend storage), and the list of data structures is generic without specific application examples.",
+        "resume_alignment": "The candidate mentions Python, LeetCode problems, and binary search in their answers, which aligns with their resume skills. However, the depth of knowledge does not match the claims made in the achievements section (e.g., solving 115+ LeetCode problems).",
+        "strengths": [
+            "Identified relevant data structures like Binary Search and Graphs.",
+            "Has a GitHub portfolio and completed hackathon projects.",
+            "Shows interest in AI and Backend development as per resume targets."
+        ],
+        "improvements": [
+            "Improve verbal communication and confidence when explaining technical concepts.",
+            "Deepen understanding of specific project implementations rather than listing generic terms.",
+            "Clarify the actual architecture of their AI project (e.g., OCR vs. NLP)."
+        ],
+        "final_suggestion": "The candidate has potential but requires significant improvement in interview preparation, specifically focusing on articulating technical details clearly and demonstrating deeper project knowledge."
+    }
+}

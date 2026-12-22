@@ -1,0 +1,307 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10131c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+header p {
+    color: #a1aabd;
+    font-size: 13px;
+}
+
+#questionBadge {
+    background: #242c3c;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 20px;
+}
+
+.videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.video {
+    height: 260px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #202a3b;
+    border: 1px solid #343b4b;
+}
+
+.ai-video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ai-circle {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(130deg, #2879f0, #7750df);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#camera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#cameraPlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a1aabd;
+}
+
+.video-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: #111722;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+#aiStatus {
+    position: absolute;
+    bottom: 15px;
+    right: 12px;
+    font-size: 10px;
+    color: #a1aabd;
+}
+
+.question-box,
+.answer-box,
+.side-box,
+.feedback {
+    background: #1c202e;
+    border: 1px solid #343b4b;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 15px;
+}
+
+.question-box h4 {
+    color: #70a5ff;
+}
+
+.question-box p {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#repeatButton,
+#stopVoiceButton {
+    background: #30394a;
+}
+
+.answer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.answer-header h4 {
+    margin: 0;
+}
+
+#recordingStatus {
+    font-size: 11px;
+    color: #a1aabd;
+}
+
+textarea {
+    width: 100%;
+    height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+    color: white;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+#startButton {
+    background: #287fe8;
+}
+
+#speakButton {
+    background: #087e62;
+}
+
+#stopButton {
+    background: #9a572c;
+}
+
+#submitButton {
+    background: #455a88;
+}
+
+#endButton {
+    background: #873342;
+}
+
+#message {
+    text-align: center;
+    color: #70a5ff;
+    font-size: 12px;
+}
+
+.side-box {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.side-box h3 {
+    font-size: 14px;
+}
+
+.side-box p,
+.side-box li {
+    font-size: 12px;
+    color: #a1aabd;
+    margin-bottom: 15px;
+}
+
+.side-box p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.side-box b {
+    color: white;
+}
+
+.progress {
+    height: 6px;
+    background: #343b4b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0;
+    background: #287fe8;
+}
+
+.active {
+    color: white !important;
+}
+
+.done {
+    color: #38d39f !important;
+}
+
+.feedback {
+    margin-top: 25px;
+}
+
+.feedback h3 {
+    color: #70a5ff;
+}
+
+.feedback p,
+.feedback li {
+    color: #c2c9d6;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 850px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .videos {
+        grid-template-columns: 1fr;
+    }
+
+    .video {
+        height: 220px;
+    }
+
+    aside {
+        display: block;
+    }
+
+}

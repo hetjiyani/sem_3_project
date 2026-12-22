@@ -1,0 +1,44 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "Can you explain the difference between a class and an object in Object-Oriented Programming?",
+            "answer": "i dont know"
+        },
+        {
+            "question": "Can you describe how you would connect to a database using your SQL skills?",
+            "answer": "by coding"
+        },
+        {
+            "question": "What is recursion, and can you give me an example of how it is used in programming?",
+            "answer": "it is used mainy in dsa to si=olve the complex problem,we can easy solve the complex pron=blem by recusion"
+        }
+    ],
+    "feedback": {
+        "overall_score": 42,
+        "score_breakdown": {
+            "technical_knowledge": 10,
+            "answer_correctness": 5,
+            "problem_solving": 5,
+            "communication": 8,
+            "resume_alignment": 5,
+            "confidence_clarity": 3
+        },
+        "communication": "The candidate attempts to speak but struggles significantly with articulating technical concepts. There are frequent spelling errors (e.g., 'mainy', 'si=olve', 'pron=blem') and a complete inability to define fundamental OOP terms. While the grammar is broken, the intent is occasionally understandable, which prevents a zero score on communication.",
+        "technical_knowledge": "The candidate failed to answer the first question correctly ('i dont know'), indicating a lack of foundational knowledge in Object-Oriented Programming despite listing it as a skill. The explanation for recursion was vague and lacked a concrete code example or clear definition, showing a superficial understanding of DSA concepts.",
+        "resume_alignment": "The candidate's resume highlights strong achievements (Top 5 in Java tests, Top 10 in FEE, LeetCode rank) and skills in Python/Java. However, the interview performance contradicts these claims, suggesting either a lack of preparation or a mismatch between self-assessed ability and actual technical grasp.",
+        "confidence_clarity": "The candidate appears hesitant and lacks confidence when asked direct questions. The answers are short, disjointed, and lack clarity due to speech-to-text errors and inability to structure thoughts logically.",
+        "strengths": [
+            "Demonstrates interest in AI and Machine Learning based on project descriptions.",
+            "Has a solid academic record with high rankings in competitive programming tests.",
+            "Shows willingness to attempt answers even when unsure (unlike giving up entirely)."
+        ],
+        "improvements": [
+            "Needs immediate improvement in foundational OOP concepts before interviewing.",
+            "Must practice explaining technical ideas clearly and concisely.",
+            "Should review basic DSA definitions and be able to provide code examples.",
+            "Requires better preparation for standard interview questions."
+        ],
+        "final_suggestion": "The candidate is currently unprepared for a technical interview despite their impressive resume. They need to focus on mastering core concepts like Classes, Objects, and Recursion before applying for entry-level roles. Suggest they practice explaining simple concepts aloud and review basic data structures to build confidence."
+    }
+}

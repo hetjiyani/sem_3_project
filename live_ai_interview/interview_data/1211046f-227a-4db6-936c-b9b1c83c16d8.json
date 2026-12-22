@@ -1,0 +1,34 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "Can you explain the difference between SQL and MySQL?",
+            "answer": "In SQL the data is stored in table form or relation form and we can connect multiple table with each other and in MySQL form the data was not stored in a table form  So this is the difference"
+        },
+        {
+            "question": "How can Object-Oriented Programming (OOP) be used to organize code in your Python projects?",
+            "answer": "Encapsulation inheritance  Extraction extraction  Polymorphism abstraction"
+        },
+        {
+            "question": "Since you solved 115+ problems on LeetCode, how does a Data Structure like a Hash Map help you solve the \"Two Sum\" problem quickly?",
+            "answer": "Basically we can use recursion instead of as map which will will be more efficient"
+        }
+    ],
+    "feedback": {
+        "overall_score": 32,
+        "communication": "The candidate struggles to articulate technical concepts clearly. Answers are often fragmented or lack the necessary detail to demonstrate understanding.",
+        "technical_knowledge": "There is a significant gap in core knowledge. The distinction between SQL and MySQL was confused, OOP principles were listed without explanation, and the solution to 'Two Sum' was fundamentally incorrect.",
+        "resume_alignment": "The candidate claims strong skills in Python and Data Structures but failed to demonstrate basic proficiency in either during the interview.",
+        "strengths": [
+            "Shows genuine interest in AI and Machine Learning through project descriptions.",
+            "Has achieved a good rank in college-level Java tests, indicating potential for learning.",
+            "Possesses a solid number of LeetCode problems solved (115+)."
+        ],
+        "improvements": [
+            "Must master fundamental database concepts before pursuing backend roles.",
+            "Needs to understand the practical application of OOP principles beyond just listing terms.",
+            "Critical review required on algorithmic problem-solving strategies and efficiency analysis."
+        ],
+        "final_suggestion": "The candidate has potential but requires a strong foundation in core computer science fundamentals. Recommend focusing on clarifying basic concepts like SQL vs MySQL, explaining OOP mechanisms with examples, and correctly analyzing time complexity for standard algorithms before considering advanced roles."
+    }
+}
