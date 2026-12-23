@@ -1,0 +1,41 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "Since you mentioned working with Python and AI in your projects, can you briefly explain what you understand by 'supervised learning'?",
+            "answer": "Supervised Learning is a type of Machine Learning in which a model is trained using labeled data, meaning the training dataset contains both input data and its correct output.\n\nThe model learns patterns from the given examples and uses that knowledge to predict outputs for new, unseen data.\n\nThere are two main types:\n1. Classification: Predicts categories, such as whether an email is spam or not spam.\n2. Regression: Predicts continuous numerical values, such as house prices or salary predictions.\nExample:\n\nIf we train a model using house sizes and their actual prices, it learns the relationship between size and price and predicts the price of a new house.\n\nInterview-ready answer:\n\n\"Supervised learning is a machine learning technique in which we train a model using labeled data. The model learns the relationship between input features and their corresponding outputs to make predictions on new data. Its two main types are classification and regression.\""
+        },
+        {
+            "question": "Given your project involves analyzing resumes using Python, describe the key differences between SQL and NoSQL databases in terms of data structure and use cases.",
+            "answer": "SQL and NoSQL are two types of database management approaches. The main difference is how they store, organize, and manage data.\n\n1. SQL Databases (Relational Databases)\n- Store data in tables consisting of rows and columns.\n- Follow a predefined schema.\n- Use SQL (Structured Query Language) to manage data.\n- Support relationships between tables using primary and foreign keys.\n- Best for structured data and applications requiring strong consistency.\nExamples: MySQL, PostgreSQL, Oracle.\n\n2. NoSQL Databases (Non-Relational Databases)\n- Store data in flexible formats such as documents, key-value pairs, graphs, or columns.\n- Usually support flexible schemas.\n- Handle large amounts of structured, semi-structured, and unstructured data.\n- Best for applications requiring flexible data structures and scalability.\nExamples: MongoDB, Redis, Cassandra.\nKey Differences\nFeature\tSQL\tNoSQL\nStructure\tTables\tDocuments, key-value, etc.\nSchema\tFixed/predefined\tFlexible\nRelationships\tSupports joins\tDepends on database type\nScalability\tTraditionally vertical\tOften horizontal\nQuery language\tSQL\tVaries\nBest for\tStructured data\tFlexible or rapidly changing data\nExample from Job 360\nIn my AI-based career and resume analysis platform:\n- SQL: I can store user information, login details, and structured job records.\n- NoSQL: I can store flexible resume analysis results, extracted skills, and AI-generated recommendations.\nInterview-ready answer\n\"SQL databases store data in structured tables with predefined schemas, whereas NoSQL databases store data in flexible formats such as documents and key-value pairs. SQL is suitable for structured data and applications requiring strong consistency, while NoSQL is useful for flexible data structures and large-scale applications. The choice depends on the application's data requirements.\""
+        },
+        {
+            "question": "In your 'AI-Based Career & Resume Analysis Platform' project, how did you handle the data preprocessing step before feeding it into a machine learning model?",
+            "answer": "In my AI-Based Career & Resume Analysis Platform, Job 360, I used Python to handle data preprocessing before sending resume information to the AI model.\n\nMy preprocessing approach involved the following steps:\n\n1. Data Extraction: Extracted relevant information from resumes, such as skills, education, experience, and projects.\n\n2. Data Cleaning: Removed unnecessary characters, extra spaces, and irrelevant information.\n\n3. Data Structuring: Organized the extracted information into structured JSON format so it could be processed easily.\n\n4. Data Normalization: Maintained consistency in skill names and other extracted information.\n\n5. Feature Identification: Identified important information such as technical skills, qualifications, and work experience.\n\n6. AI Integration: Passed the processed resume data to the Qwen AI model to generate ATS scores, identify skill gaps, and provide improvement suggestions.\n\nInterview-ready answer:\n\n\"In my Job 360 project, I used Python for data extraction, cleaning, and structuring. I extracted important details such as skills, education, and experience from resumes and organized them into JSON format. Then I identified relevant features and passed the processed data to the Qwen AI model for resume evaluation and career recommendations. This helped make the analysis more organized and consistent.\""
+        }
+    ],
+    "feedback": {
+        "overall_score": 91,
+        "score_breakdown": {
+            "technical_knowledge": 30,
+            "answer_correctness": 24,
+            "problem_solving": 14,
+            "communication": 9,
+            "resume_alignment": 9,
+            "confidence_clarity": 5
+        },
+        "communication": "You communicated your ideas very clearly and structured your answers logically. Using bullet points and examples made complex topics easy to understand. However, you sometimes read your prepared 'interview-ready' answers verbatim rather than explaining concepts in your own words, which can make the conversation feel slightly rehearsed.",
+        "technical_knowledge": "Your understanding of Supervised Learning is excellent, correctly identifying labeled data and the two main types. You also demonstrated strong knowledge of SQL vs NoSQL differences. In data preprocessing, you listed standard steps well, though mentioning 'Feature Identification' as a separate step before feeding data to an AI model might be slightly premature depending on the specific pipeline architecture.",
+        "resume_alignment": "Your answers align perfectly with your resume. You directly referenced your 'AI-Based Career & Resume Analysis Platform' and mentioned Python, JSON, and Qwen integration, showing strong consistency between what you wrote and what you said.",
+        "strengths": [
+            "Excellent conceptual understanding of Machine Learning fundamentals",
+            "Strong ability to structure complex technical answers logically"
+        ],
+        "improvements": [
+            "Practice explaining concepts naturally without relying on memorized scripts",
+            "Deepen your understanding of the specific data pipeline architecture used in your project"
+        ],
+        "final_suggestion": "Keep up the great work on your projects; try to speak more conversationally during interviews so you can showcase your genuine thinking process.",
+        "spoken_feedback": "Thank you for taking the time to share your thoughts with us today. Overall, I was very impressed by your clear and structured approach to answering technical questions. You demonstrated a solid grasp of supervised learning concepts and clearly understood the practical differences between SQL and NoSQL databases. One of your strongest areas is how well your answers align with your resume projects, which shows great consistency. To improve further, try to explain these concepts in your own words rather than reciting prepared scripts, as it will help you sound more natural. Keep building on your current projects and continue practicing your technical explanations. You have a bright future ahead in software development."
+    }
+}

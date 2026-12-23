@@ -1,0 +1,41 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "You mentioned your resume analysis project uses Python. Can you explain how Python handles lists and dictionaries?",
+            "answer": "In Python, lists and dictionaries are used to store and manage data.\n\nA list stores multiple values in a single variable. It is ordered and allows duplicate values. For example, I can use a list to store skills like Python, Java, and SQL.\n\nA dictionary stores data in key-value pairs. For example, I can store resume information such as name, education, skills, and experience.\n\nIn my resume analysis project, I use lists to manage multiple skills and dictionaries to organize resume information. This makes data easier to access, update, and process."
+        },
+        {
+            "question": "Can you explain the difference between a stack and a queue, and give an example of when you might use each?",
+            "answer": "A stack and a queue are two linear data structures used to store and manage data.\n\nA stack follows LIFO (Last In, First Out), which means the last element added is the first one removed. For example, the Undo feature in a text editor uses a stack to undo the most recent action first.\n\nA queue follows FIFO (First In, First Out), which means the first element added is the first one removed. For example, a printer queue processes documents in the order they are submitted.\n\nThe main difference is that a stack removes the most recently added element, while a queue removes the oldest added element."
+        },
+        {
+            "question": "In the AI-Based Career & Resume Analysis Platform you mentioned using Python and MySQL, what is the best practice for connecting to a database and why?",
+            "answer": "The best practice for connecting Python to a MySQL database is to use a database connector like MySQL Connector or SQLAlchemy.\n\nI would create a separate database connection configuration, store credentials securely using environment variables, and use parameterized queries to prevent SQL injection.\n\nI would also use connection pooling to manage multiple database connections efficiently and always close connections after completing operations.\n\nIn my AI-Based Career & Resume Analysis Platform, these practices help keep user resume data secure, make database operations efficient, and improve the overall reliability of the application."
+        }
+    ],
+    "feedback": {
+        "overall_score": 91,
+        "score_breakdown": {
+            "technical_knowledge": 30,
+            "answer_correctness": 25,
+            "problem_solving": 14,
+            "communication": 9,
+            "resume_alignment": 8,
+            "confidence_clarity": 5
+        },
+        "communication": "You communicated your answers very clearly and used simple English effectively. Your explanations were structured well with clear examples, which is excellent for a fresher. You spoke confidently without hesitation, making it easy to follow your logic.",
+        "technical_knowledge": "Your understanding of core concepts like LIFO/FIFO and basic Python data structures is solid. However, while you correctly identified security best practices for databases, you missed mentioning the critical concept of ORM (Object-Relational Mapping) or specific connection handling patterns like context managers, which are often preferred in modern Python development.",
+        "resume_alignment": "Your answers align perfectly with your resume. You directly referenced your projects and skills, showing strong contextual awareness. The examples you gave for stacks and queues matched the types of problems you likely encounter in your AI project.",
+        "strengths": [
+            "Excellent clarity and structure in explanations",
+            "Strong ability to connect technical concepts to personal projects"
+        ],
+        "improvements": [
+            "Deepen knowledge of specific Python database libraries like SQLAlchemy",
+            "Learn about context managers for resource management in code"
+        ],
+        "final_suggestion": "Keep practicing your clear explanations, but try to dive a bit deeper into the 'how' behind the best practices you mention. Reading documentation for libraries you use will help you answer these types of questions with even more confidence.",
+        "spoken_feedback": "Thank you so much for taking the time to share your thoughts today. Overall, I was really impressed by how clearly and confidently you explained your concepts. Your ability to relate technical ideas directly to your own projects, like the resume analysis platform, showed great initiative and context awareness. One area where we could grow is diving a little deeper into specific implementation details, such as understanding exactly how SQLAlchemy handles connections compared to raw drivers. I encourage you to keep building these practical examples, as they are the best way to solidify your learning. You have a very promising foundation here."
+    }
+}

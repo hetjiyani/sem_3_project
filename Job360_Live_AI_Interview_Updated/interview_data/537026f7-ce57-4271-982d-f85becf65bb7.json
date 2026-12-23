@@ -1,0 +1,41 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "Since your resume mentions a strong foundation in Data Structures and Algorithms, could you explain the difference between a Binary Search Tree and a Heap?",
+            "answer": "A Binary Search Tree (BST) and a Heap are both tree-based data structures, but they are mainly used for different purposes.\n1. Binary Search Tree (BST)\nA Binary Search Tree is a binary tree where:\n- The left child contains a value smaller than the parent.\n- The right child contains a value greater than the parent.\n- This rule applies to every node in the tree.\nMain purpose: Efficient searching, insertion, and deletion.\n2. Heap\nA Heap is a complete binary tree that follows a specific ordering rule.\n\nThere are two types:\n- Max Heap: Parent node is greater than or equal to its children.\n- Min Heap: Parent node is smaller than or equal to its children.\nMain purpose: Quickly finding the minimum or maximum element.\nKey Differences\nFeature\tBST\tHeap\nStructure\tBinary tree\tComplete binary tree\nOrdering\tLeft < Parent < Right\tParent follows min/max rule\nSearching\tO(log n) average\tO(n)\nInsertion\tO(log n) average\tO(log n)\nFinding minimum\tO(log n) average\tO(1) in Min Heap\nFinding maximum\tO(log n) average\tO(1) in Max Heap\nNote: BST operations can take O(n) in the worst case if the tree becomes skewed.\nInterview-ready answer\n\"A Binary Search Tree maintains a specific ordering where smaller elements are on the left and larger elements are on the right, making searching efficient. A Heap is a complete binary tree that follows the min-heap or max-heap property. BSTs are mainly used for searching and maintaining sorted data, whereas Heaps are mainly used in priority queues and scheduling because they provide quick access to the minimum or maximum element.\""
+        },
+        {
+            "question": "Can you walk me through the time and space complexity of sorting an array using Quick Sort?",
+            "answer": "Quick Sort is a popular sorting algorithm that uses the Divide and Conquer technique. It selects a pivot element and divides the array into smaller parts based on the pivot.\n1. Time Complexity\nQuick Sort has three main cases:\n\nBest Case: O(n log n)\n- The pivot divides the array into two nearly equal halves.\n- The algorithm recursively sorts both halves.\n- This gives O(n log n) time complexity.\nAverage Case: O(n log n)\n- The pivot generally divides the array into reasonably balanced parts.\n- Therefore, the average performance is O(n log n).\nWorst Case: O(n²)\n- The pivot is always the smallest or largest element.\n- One partition becomes empty, and the other contains almost the entire array.\n- This can happen when the array is already sorted and a poor pivot strategy is used.\n2. Space Complexity\n- Average Case: O(log n) – Due to recursive function calls.\n- Worst Case: O(n) – When recursion becomes highly unbalanced.\nQuick Sort is generally an in-place sorting algorithm because it does not require another array for sorting.\n3. Complexity Summary\nCase\tTime Complexity\tSpace Complexity\nBest\tO(n log n)\tO(log n)\nAverage\tO(n log n)\tO(log n)\nWorst\tO(n²)\tO(n)\n4. How Quick Sort Works\nSuppose we have an array:\n\n[5, 3, 8, 4, 2]\n1. Select 5 as the pivot.\n2. Place smaller elements on the left and larger elements on the right.\n3. Result: [3, 4, 2] 5 [8]\n4. Repeat the same process for the left and right partitions.\n5. Final sorted array: [2, 3, 4, 5, 8]\nInterview-ready answer\n\"Quick Sort is a Divide and Conquer sorting algorithm. Its best and average time complexity is O(n log n), while its worst-case time complexity is O(n²), depending on pivot selection. Its average space complexity is O(log n) because of recursion, and worst-case space complexity is O(n). It is generally an in-place sorting algorithm and is efficient in practice.\""
+        },
+        {
+            "question": "How would you handle preprocessing unstructured text data before feeding it into a machine learning model?",
+            "answer": "I would handle preprocessing of unstructured text data through several steps to convert raw text into a clean, structured format that a machine learning model can understand.\n\n1. Text Cleaning: Remove unnecessary characters, HTML tags, special symbols, and extra spaces.\n\n2. Lowercasing: Convert all text into lowercase to maintain consistency.\n\n3. Tokenization: Break sentences into smaller units called tokens (words).\n\n4. Stop Word Removal: Remove common words like \"is\", \"the\", \"and\" that may not provide useful information.\n\n5. Stemming and Lemmatization: Convert words into their root or base form.\n\n6. Vectorization: Convert text into numerical representations using techniques such as:\n- Bag of Words\n- TF-IDF\n- Word2Vec\n- Word Embeddings\n7. Model Training: Feed the processed numerical data into a machine learning model for training or prediction.\n\nExample:\n\nRaw text: \"The students are learning Machine Learning!\"\n\nAfter preprocessing: \"student learn machine learning\"\n\nInterview-ready answer:\n\n\"I would first clean the raw text by removing unnecessary characters, converting it to lowercase, and handling missing values. Then I would perform tokenization, stop word removal, and lemmatization. Finally, I would convert the cleaned text into numerical features using TF-IDF or word embeddings so that the machine learning model can understand and process it.\""
+        }
+    ],
+    "feedback": {
+        "overall_score": 90,
+        "score_breakdown": {
+            "technical_knowledge": 30,
+            "answer_correctness": 24,
+            "problem_solving": 14,
+            "communication": 9,
+            "resume_alignment": 8,
+            "confidence_clarity": 5
+        },
+        "communication": "You did a fantastic job explaining your concepts clearly. Your ability to structure answers with bullet points and tables made complex topics like BSTs and Quick Sort very easy to follow. You spoke with confidence and used simple English effectively, which is great for an entry-level role.",
+        "technical_knowledge": "Your technical understanding is strong. You correctly identified the key differences between BSTs and Heaps regarding structure and use cases. Your explanation of Quick Sort's time and space complexities across best, average, and worst cases was accurate and well-presented. However, for a freshers role, you could have briefly mentioned how to optimize the pivot selection in Quick Sort to avoid the worst-case scenario.",
+        "resume_alignment": "Your answers align perfectly with your resume, particularly your projects involving AI and your achievements in competitive programming. You demonstrated practical knowledge of text preprocessing steps like tokenization and vectorization, which directly supports your interest in Machine Learning and Backend Development roles.",
+        "strengths": [
+            "Excellent ability to structure complex technical concepts logically",
+            "Strong alignment between interview answers and resume projects"
+        ],
+        "improvements": [
+            "Deepen understanding of optimization strategies for algorithms",
+            "Practice explaining trade-offs in real-world scenarios"
+        ],
+        "final_suggestion": "Keep up the great work on your projects, and as you continue learning, try to think about how to make these algorithms faster or more efficient in production environments.",
+        "spoken_feedback": "Thank you for taking the time to share your answers with us today. Overall, I was very impressed by your structured approach to explaining technical concepts. You did an excellent job breaking down complex topics like Binary Search Trees and Quick Sort into clear, digestible parts. Your strong grasp of data structures and your practical knowledge of text preprocessing really stood out. To help you grow further, I'd encourage you to explore optimization strategies for algorithms in more depth. Keep building those projects and stay curious about how these concepts apply in real-world scenarios. You have a solid foundation, and I look forward to seeing what you achieve next."
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "resume": "883a16e6-f2e9-430e-9591-70946ff7dcd4.json",
+    "answers": [
+        {
+            "question": "You mentioned working with Python for AI projects; what specific tasks or libraries have you used to handle data or build models?",
+            "answer": "I have mainly used Python for data preprocessing, analysis, and building basic machine learning models. For data handling, I have worked with Pandas and NumPy to clean datasets, handle missing values, and transform data. I have also used Matplotlib and Seaborn for data visualization.\n\nFor machine learning, I have explored Scikit-learn, including SimpleImputer for handling missing values, OneHotEncoder for categorical data, and Linear Regression and Polynomial Regression for prediction tasks.\n\nI have also used Python in my AI-based Career and Resume Analysis Platform to process resume data and integrate AI models.\n\nI am still learning and improving my practical experience with these libraries."
+        },
+        {
+            "question": "Can you explain the 'Duck Typing' concept in Python and give me a simple example of how it differs from traditional type checking?",
+            "answer": "Duck Typing in Python means focusing on what an object can do rather than checking its actual class or type.\n\nFor example, suppose we have two classes, Dog and Cat, and both have a sound() method. We can call the sound() method on both objects without checking whether they belong to the Dog or Cat class.\n\nIn traditional type checking, we check an object's type before performing an operation. But in Duck Typing, Python simply checks whether the object supports the required behaviour.\n\nIn simple words, Duck Typing means if an object behaves like something, we can use it like that, regardless of its actual type."
+        },
+        {
+            "question": "Can you explain the key characteristics of the SOLID principles and provide an example of how they help in writing maintainable code?",
+            "answer": "SOLID principles are five important principles of object-oriented programming that help us write clean, maintainable, and reusable code.\n\nThe five principles are:\n\n1. S – Single Responsibility Principle: A class should have only one responsibility. For example, a Student class should manage student details, while a separate class should handle saving student data.\n\n2. O – Open/Closed Principle: A class should be open for extension but closed for modification. This means we can add new features without changing existing code.\n\n3. L – Liskov Substitution Principle: A child class should be able to replace its parent class without breaking the program.\n\n4. I – Interface Segregation Principle: We should create smaller, specific interfaces instead of forcing a class to implement unnecessary methods.\n\n5. D – Dependency Inversion Principle: High-level classes should depend on abstractions rather than directly depending on specific implementations.\n\nFor example, in an online payment system, we can create separate payment classes for UPI, credit cards, and debit cards. If we want to add a new payment method, we can extend the existing system without modifying the entire code.\n\nOverall, SOLID principles help make code easier to understand, test, update, and maintain."
+        }
+    ],
+    "feedback": {
+        "overall_score": 91,
+        "score_breakdown": {
+            "technical_knowledge": 30,
+            "answer_correctness": 25,
+            "problem_solving": 14,
+            "communication": 9,
+            "resume_alignment": 8,
+            "confidence_clarity": 5
+        },
+        "communication": "You communicated your technical knowledge very clearly and used simple English effectively. Your explanations were structured well, making complex concepts like SOLID principles easy to understand. However, you could have added a bit more depth by explaining the 'why' behind certain library choices or how you debugged issues in your projects.",
+        "technical_knowledge": "Your understanding of Python libraries like Pandas and Scikit-learn is solid for an entry-level candidate. You correctly explained Duck Typing with a relatable example, showing good conceptual grasp. Your explanation of SOLID principles was accurate and comprehensive, demonstrating that you understand the core tenets of OOP design patterns.",
+        "resume_alignment": "Your answers align perfectly with your resume, specifically highlighting your work on the AI-based Career Platform and your proficiency in Python. The mention of specific libraries and the payment system example for SOLID directly reflects the projects listed in your profile, showing consistency between what you wrote and what you know.",
+        "strengths": [
+            "Excellent conceptual understanding of OOP principles like SOLID",
+            "Clear and structured communication of technical concepts"
+        ],
+        "improvements": [
+            "Provide more specific examples of debugging or error handling in your projects",
+            "Discuss how you optimized code performance or handled edge cases"
+        ],
+        "final_suggestion": "Keep practicing by explaining your coding process out loud, focusing on the challenges you faced and how you solved them, which will make your technical depth even more impressive.",
+        "spoken_feedback": "Thank you for taking the time to share your insights today. Overall, I was very impressed with your clear communication and strong grasp of core concepts like SOLID principles and Python's Duck Typing. Your ability to explain complex ideas simply is a real strength that sets you apart. To improve further, try sharing more specific details about the challenges you faced while building your AI project or how you handled errors in your code. Practicing these stories will make your technical depth even more impressive. You have a great foundation and I am confident you will grow into a strong developer."
+    }
+}

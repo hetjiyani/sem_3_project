@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job 360 - Live AI Interview</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h2>AI Technical Interview</h2>
+            <p>Show your skills. Improve your career.</p>
+        </div>
+        <span id="questionBadge">Question 0 / 3</span>
+    </header>
+
+    <div class="layout">
+        <main>
+            <div class="videos">
+                <div class="video ai-video">
+                    <div class="ai-circle">AI</div>
+                    <div class="video-label">✦ AI Interviewer</div>
+                    <div id="aiStatus">Waiting for interview</div>
+                </div>
+                <div class="video user-video">
+                    <video id="camera" autoplay muted playsinline></video>
+                    <div id="cameraPlaceholder">Camera preview</div>
+                    <div class="video-label">You</div>
+                </div>
+            </div>
+
+            <section class="question-box">
+                <h4>✦ AI Interviewer</h4>
+                <p id="question">Welcome! Click Start Interview to begin.</p>
+                <button id="repeatButton" disabled>Repeat Question</button>
+                <button id="stopVoiceButton" disabled>Stop AI Voice</button>
+            </section>
+
+            <section class="answer-box">
+                <div class="answer-header">
+                    <h4>Your Answer</h4>
+                    <span id="recordingStatus">Not recording</span>
+                </div>
+                <textarea id="answer" placeholder="Your spoken answer will appear here..."></textarea>
+            </section>
+
+            <div class="controls">
+                <button id="startButton">▶ Start Interview</button>
+                <button id="speakButton" disabled>🎙 Start Speaking</button>
+                <button id="stopButton" disabled>■ Stop Speaking</button>
+                <button id="submitButton" disabled>Submit Answer</button>
+                <button id="endButton" disabled>× End Interview</button>
+            </div>
+            <p id="message"></p>
+        </main>
+
+        <aside>
+            <section class="side-box">
+                <h3>Interview Progress</h3>
+                <h1><span id="progress">0</span> / 3</h1>
+                <div class="progress"><div id="progressFill"></div></div>
+                <ol>
+                    <li id="step1">Question 1</li>
+                    <li id="step2">Question 2</li>
+                    <li id="step3">Question 3</li>
+                </ol>
+            </section>
+
+            <section class="side-box">
+                <h3>Interview Details</h3>
+                <p>AI Model <b>Qwen 3.5 4B</b></p>
+                <p>Questions <b>3</b></p>
+                <p>Resume <b id="resumeStatus">Not loaded</b></p>
+                <p>Mode <b>Live AI</b></p>
+            </section>
+
+            <section class="side-box">
+                <h3>Interview Tips</h3>
+                <p>Explain concepts clearly.</p>
+                <p>Use project examples.</p>
+                <p>Keep answers structured.</p>
+                <p>Avoid unnecessarily long answers.</p>
+            </section>
+        </aside>
+    </div>
+
+    <section id="feedback" class="feedback hidden">
+        <h2>Interview Completed!</h2>
+        <h1>Score: <span id="score">0</span>/100</h1>
+        <h3>Communication</h3>
+        <p id="communication"></p>
+        <h3>Technical Knowledge</h3>
+        <p id="technical"></p>
+        <h3>Resume Alignment</h3>
+        <p id="alignment"></p>
+        <h3>Strengths</h3>
+        <ul id="strengths"></ul>
+        <h3>Improvements</h3>
+        <ul id="improvements"></ul>
+        <h3>Final Suggestion</h3>
+        <p id="suggestion"></p>
+        <button id="replayFeedbackButton">▶ Replay AI Feedback</button>
+        <button id="stopFeedbackButton">■ Stop Feedback</button>
+        <p id="feedbackVoiceStatus"></p>
+    </section>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>
