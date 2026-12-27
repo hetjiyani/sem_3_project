@@ -1,0 +1,349 @@
+/* =========================================
+   JOB360 — REAL DATABASE JOB SEARCH
+   ========================================= */
+
+.js-db-error {
+    background: var(--danger-soft);
+    border: 1px solid var(--danger-color);
+    color: var(--text-color);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+}
+
+.js-header-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Filter Card */
+.js-filter-card {
+    padding: 20px 22px;
+}
+
+.js-filter-primary {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.js-filter-secondary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.js-search-wrap {
+    position: relative;
+}
+
+.js-search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--secondary-text);
+    pointer-events: none;
+}
+
+.js-search-wrap .form-control {
+    padding-left: 36px;
+}
+
+.js-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    min-height: 41px;
+}
+
+.js-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--secondary-text);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.js-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.js-active-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.js-active-chips.hidden {
+    display: none;
+}
+
+.js-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.js-filter-chip button {
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0.78;
+}
+
+.js-filter-chip button:hover {
+    opacity: 1;
+}
+
+/* Results Toolbar */
+.js-results-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.js-results-bar p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.js-results-bar strong {
+    color: var(--text-color);
+}
+
+.js-loading {
+    opacity: 0.58;
+    pointer-events: none;
+    transition: opacity 0.14s ease;
+}
+
+/* Full-width Responsive Job Grid */
+.js-job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.js-job-grid .job-card {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+.js-job-grid .job-card-foot {
+    margin-top: auto;
+    padding-top: 13px;
+}
+
+.js-job-grid .chip-list {
+    margin-bottom: 14px;
+}
+
+.js-title-link {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.js-title-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Real Job Logos */
+.js-logo-box {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    background: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.js-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.js-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* Job Card Tweaks */
+.js-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.js-card-company {
+    color: var(--secondary-text);
+    font-size: 13px;
+    margin: 2px 0 0;
+}
+
+.js-card-company a {
+    color: var(--secondary-text);
+    font-weight: 550;
+}
+
+.js-card-company a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.js-badges-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+/* Pagination */
+.js-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.js-page-info {
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.js-page-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.js-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.js-page-btn:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.js-page-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.js-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1120px) {
+    .js-filter-primary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .js-filter-secondary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .js-job-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .js-filter-card {
+        padding: 14px;
+    }
+    .js-filter-primary,
+    .js-filter-secondary {
+        grid-template-columns: 1fr;
+    }
+    .js-badges-top {
+        align-items: flex-start;
+    }
+    .js-pagination {
+        padding: 12px;
+        justify-content: center;
+    }
+    .js-page-btns {
+        justify-content: center;
+    }
+    .js-card-actions {
+        width: 100%;
+    }
+    .js-card-actions .btn {
+        flex: 1 1 auto;
+    }
+}

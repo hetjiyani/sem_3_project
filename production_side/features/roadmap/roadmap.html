@@ -1,0 +1,616 @@
+{% extends "base.html" %}
+
+{% block title %}Career Roadmap | Job360{% endblock %}
+{% block page_title %}Career Roadmap{% endblock %}
+{% block page_subtitle %}Personalized step-by-step learning path{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/roadmap.css">
+{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        <h1>Build your visual learning roadmap</h1>
+    </div>
+    <span class="badge-soft badge-primary" id="ollamaStatusBadge">Ollama &middot; {{ model_name }}</span>
+</section>
+
+{% if db_error %}
+<div class="rm-notice">
+    <strong>Database Notice:</strong> {{ db_error }}
+</div>
+{% endif %}
+
+<!-- TARGET ROLE INPUT + PROFILE SNAPSHOT -->
+<section class="panel-card mb-20">
+    <form id="roadmapForm" class="rm-generator-form">
+        <div class="form-group">
+            <label class="form-label" for="targetRoleInput">Target Job Role</label>
+            <input id="targetRoleInput" type="text" class="form-control" maxlength="120" required
+                   placeholder="e.g. AI / ML Engineer, Python Backend Developer, Data Analyst...">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="experienceLevel">Starting Pace</label>
+            <select id="experienceLevel" class="form-control">
+                <option value="auto" selected>Auto from profile</option>
+                <option value="fresher">Fresher / Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="switch">Career Switch</option>
+            </select>
+        </div>
+
+        <button type="submit" id="generateRoadmapBtn" class="btn btn-primary btn-lg">
+            <i class="bi bi-diagram-3 me-1"></i> Generate Roadmap
+        </button>
+    </form>
+
+    <div class="rm-role-pills">
+        <span class="rm-role-pills-label">Try:</span>
+        {% for role in suggested_roles %}
+        <button type="button" class="rm-role-chip" data-role="{{ role }}">{{ role }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="rm-profile-bar">
+        <div class="rm-profile-pills">
+            <span class="rm-p-pill {% if profile_summary.skills_count > 0 %}ok{% endif %}">
+                Skills: <strong>{{ profile_summary.skills_count }}</strong>
+            </span>
+            <span class="rm-p-pill {% if profile_summary.education_count > 0 %}ok{% endif %}">
+                Education: <strong>{{ profile_summary.education_count }}</strong>
+            </span>
+            <span class="rm-p-pill {% if profile_summary.experience_count > 0 %}ok{% endif %}">
+                Experience: <strong>{{ profile_summary.experience_count }}</strong>
+            </span>
+            <span class="rm-p-pill {% if profile_summary.has_resume %}ok{% endif %}">
+                Resume: <strong>{{ 'Saved' if profile_summary.has_resume else 'None' }}</strong>
+            </span>
+            {% if profile_summary.skills_preview %}
+            <span class="rm-p-pill">
+                {{ profile_summary.skills_preview[:4] | join(', ') }}{% if profile_summary.skills_count > 4 %} +{{ profile_summary.skills_count - 4 }}{% endif %}
+            </span>
+            {% endif %}
+        </div>
+        <a href="/profile" class="rm-profile-link">Update Profile &rarr;</a>
+    </div>
+</section>
+
+<!-- ERROR NOTICE -->
+<div class="rm-notice hidden" id="rmErrorBox" role="alert">
+    <strong>Roadmap Error:</strong> <span id="rmErrorText"></span>
+</div>
+
+<!-- LOADING INDICATOR -->
+<section class="rm-loading-card hidden" id="rmLoadingCard" aria-live="polite">
+    <div class="rm-loading-head">
+        <div class="rm-loading-left">
+            <span class="rm-spinner" aria-hidden="true"></span>
+            <strong id="rmLoadingText">Analyzing your profile with Ollama ({{ model_name }})...</strong>
+        </div>
+        <span class="rm-elapsed" id="rmElapsed">00:00</span>
+    </div>
+    <div class="rm-progress-track" aria-hidden="true">
+        <div class="rm-progress-slide"></div>
+    </div>
+</section>
+
+<!-- SAVED ROADMAPS -->
+<section class="panel-card mb-20 hidden" id="savedRoadmapsCard">
+    <div class="card-header-row" style="margin-bottom: 12px;">
+        <div>
+            <h3>Your Saved Roadmaps</h3>
+        </div>
+    </div>
+    <div class="rm-saved-list" id="savedRoadmapsList"></div>
+</section>
+
+<!-- EMPTY STATE -->
+<section class="panel-card rm-empty" id="rmEmptyState">
+    <div style="font-size: 2rem; color: #60a5fa;"><i class="bi bi-signpost-split"></i></div>
+    <h3>No roadmap generated yet</h3>
+    <p>Enter a target role above and click <strong>Generate Roadmap</strong> to see a step-by-step connected learning line built from your profile.</p>
+</section>
+
+<!-- GENERATED VISUAL ROADMAP -->
+<div id="roadmapResult" class="hidden">
+    <!-- KPI BAR -->
+    <section class="rm-kpi-grid">
+        <div class="rm-kpi">
+            <span>Target Role</span>
+            <strong id="rmRoleVal">&mdash;</strong>
+        </div>
+        <div class="rm-kpi">
+            <span>Estimated Plan</span>
+            <strong id="rmDurationVal">&mdash;</strong>
+        </div>
+        <div class="rm-kpi">
+            <span>Progress</span>
+            <strong id="rmProgressVal">0 / 0</strong>
+        </div>
+        <div class="rm-kpi">
+            <span>Learn Next</span>
+            <strong id="rmNextVal">&mdash;</strong>
+        </div>
+    </section>
+
+    <!-- SUMMARY + KNOWN / GAPS -->
+    <section class="panel-card mb-20">
+        <div class="progress-label">
+            <span id="rmBarTitle">Completion</span>
+            <span id="rmBarPct">0%</span>
+        </div>
+        <div class="custom-progress" style="height: 8px; margin-bottom: 14px;">
+            <div class="progress-bar green-bar" id="rmProgressBar" style="width: 0%;"></div>
+        </div>
+
+        <p class="rm-summary-text" id="rmSummaryText"></p>
+
+        <div class="rm-skills-split">
+            <div class="rm-skills-box">
+                <h4>Already in Your Profile</h4>
+                <div class="chip-list" id="rmKnownChips"></div>
+            </div>
+            <div class="rm-skills-box">
+                <h4>Priority Skills to Learn</h4>
+                <div class="chip-list" id="rmGapChips"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORIZONTAL QUICK-JUMP LINE -->
+    <section class="panel-card mb-20">
+        <div class="card-header-row" style="margin-bottom: 10px;">
+            <div>
+                <h3>Learning Sequence</h3>
+            </div>
+        </div>
+        <div class="rm-flow-scroll">
+            <div class="rm-flow-strip" id="rmFlowStrip"></div>
+        </div>
+    </section>
+
+    <!-- MAIN CONNECTED VERTICAL LINE -->
+    <section class="panel-card">
+        <div class="card-header-row" style="margin-bottom: 14px;">
+            <div>
+                <h3>Step-by-Step Roadmap</h3>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="/interview" class="btn btn-secondary btn-sm">Practice Interview</a>
+                <a href="/jobs" class="btn btn-secondary btn-sm">Search Jobs</a>
+            </div>
+        </div>
+        <div class="rm-line-wrap" id="rmLineWrap"></div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const MODEL_NAME = {{ model_name | tojson }};
+        const IS_AUTHED = {{ (not auth_required) | tojson }};
+        let savedRoadmaps = {{ saved_roadmaps | tojson }};
+        let activeRoadmap = savedRoadmaps.length ? savedRoadmaps[0] : null;
+        let elapsedTimer = null;
+        let elapsedSec = 0;
+
+        const form = document.getElementById("roadmapForm");
+        const roleInput = document.getElementById("targetRoleInput");
+        const levelSelect = document.getElementById("experienceLevel");
+        const genBtn = document.getElementById("generateRoadmapBtn");
+        const errBox = document.getElementById("rmErrorBox");
+        const errText = document.getElementById("rmErrorText");
+        const loadingCard = document.getElementById("rmLoadingCard");
+        const loadingText = document.getElementById("rmLoadingText");
+        const elapsedEl = document.getElementById("rmElapsed");
+        const emptyState = document.getElementById("rmEmptyState");
+        const resultWrap = document.getElementById("roadmapResult");
+        const savedCard = document.getElementById("savedRoadmapsCard");
+        const savedList = document.getElementById("savedRoadmapsList");
+        const ollamaBadge = document.getElementById("ollamaStatusBadge");
+
+        function fmtClock(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, "0");
+            const s = String(sec % 60).padStart(2, "0");
+            return m + ":" + s;
+        }
+
+        function setError(msg) {
+            if (!msg) {
+                errBox.classList.add("hidden");
+                errText.textContent = "";
+                return;
+            }
+            errText.textContent = msg;
+            errBox.classList.remove("hidden");
+        }
+
+        function setLoading(loading, role) {
+            genBtn.disabled = loading;
+            loadingCard.classList.toggle("hidden", !loading);
+            if (loading) {
+                loadingText.textContent = "Building sequential roadmap for \"" + role + "\" using Ollama (" + MODEL_NAME + ")...";
+                elapsedSec = 0;
+                elapsedEl.textContent = "00:00";
+                clearInterval(elapsedTimer);
+                elapsedTimer = setInterval(function () {
+                    elapsedSec += 1;
+                    elapsedEl.textContent = fmtClock(elapsedSec);
+                }, 1000);
+            } else {
+                clearInterval(elapsedTimer);
+                elapsedTimer = null;
+            }
+        }
+
+        function renderChips(container, items, cls, emptyText) {
+            container.innerHTML = "";
+            if (!items || !items.length) {
+                const span = document.createElement("span");
+                span.className = "text-muted";
+                span.style.fontSize = "0.82rem";
+                span.textContent = emptyText;
+                container.appendChild(span);
+                return;
+            }
+            items.forEach(function (label) {
+                const chip = document.createElement("span");
+                chip.className = "badge-soft " + cls;
+                chip.textContent = label;
+                container.appendChild(chip);
+            });
+        }
+
+        function renderSavedList() {
+            savedList.innerHTML = "";
+            if (!savedRoadmaps || !savedRoadmaps.length) {
+                savedCard.classList.add("hidden");
+                return;
+            }
+            savedCard.classList.remove("hidden");
+            savedRoadmaps.forEach(function (item) {
+                const wrap = document.createElement("div");
+                wrap.className = "rm-saved-item" + (activeRoadmap && activeRoadmap.roadmap_id === item.roadmap_id ? " active" : "");
+
+                const title = document.createElement("span");
+                title.textContent = item.target_role;
+                const pct = document.createElement("span");
+                pct.className = "rm-saved-pct";
+                pct.textContent = item.completed_steps + "/" + item.total_steps;
+
+                const del = document.createElement("button");
+                del.type = "button";
+                del.className = "rm-saved-del";
+                del.title = "Delete roadmap";
+                del.setAttribute("aria-label", "Delete " + item.target_role + " roadmap");
+                del.innerHTML = "&times;";
+                del.addEventListener("click", async function (e) {
+                    e.stopPropagation();
+                    try {
+                        const res = await fetch("/api/roadmap/" + item.roadmap_id, { method: "DELETE" });
+                        const data = await res.json().catch(function () { return {}; });
+                        if (!res.ok) throw new Error(data.detail || "Could not delete roadmap.");
+                        savedRoadmaps = data.items || [];
+                        if (activeRoadmap && activeRoadmap.roadmap_id === item.roadmap_id) {
+                            activeRoadmap = savedRoadmaps.length ? savedRoadmaps[0] : null;
+                        }
+                        renderSavedList();
+                        renderRoadmap(activeRoadmap);
+                    } catch (err) {
+                        setError(err.message);
+                    }
+                });
+
+                wrap.append(title, pct, del);
+                wrap.addEventListener("click", function () {
+                    activeRoadmap = item;
+                    renderSavedList();
+                    renderRoadmap(item);
+                });
+                savedList.appendChild(wrap);
+            });
+        }
+
+        function updateSummaryMetrics(rm) {
+            const steps = rm.steps || [];
+            const total = steps.length;
+            const doneCount = steps.filter(function (s) { return Boolean(s.done); }).length;
+            const pct = total ? Math.round((doneCount / total) * 100) : 0;
+            const nextStep = steps.find(function (s) { return !s.done; });
+
+            document.getElementById("rmRoleVal").textContent = rm.target_role || "\u2014";
+            document.getElementById("rmDurationVal").textContent = rm.estimated_duration || "\u2014";
+            document.getElementById("rmProgressVal").textContent = doneCount + " / " + total;
+            document.getElementById("rmNextVal").textContent = nextStep ? (nextStep.step + ". " + nextStep.title) : "All done!";
+            document.getElementById("rmBarTitle").textContent = (rm.target_role || "Roadmap") + " Progress";
+            document.getElementById("rmBarPct").textContent = pct + "%";
+            document.getElementById("rmProgressBar").style.width = pct + "%";
+
+            // Sync saved strip badge count
+            const idx = savedRoadmaps.findIndex(function (x) { return x.roadmap_id === rm.roadmap_id; });
+            if (idx !== -1) {
+                savedRoadmaps[idx] = rm;
+                renderSavedList();
+            }
+        }
+
+        function renderFlowStrip(steps, targetRole) {
+            const strip = document.getElementById("rmFlowStrip");
+            strip.innerHTML = "";
+
+            const startCap = document.createElement("span");
+            startCap.className = "rm-flow-cap";
+            startCap.textContent = "START";
+            strip.appendChild(startCap);
+
+            steps.forEach(function (step) {
+                const arrow = document.createElement("span");
+                arrow.className = "rm-flow-arrow" + (step.done ? " done" : "");
+                arrow.innerHTML = "&rarr;";
+                strip.appendChild(arrow);
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const stateCls = step.done ? " done" : (step.status === "next" ? " next" : "");
+                btn.className = "rm-flow-node" + stateCls;
+
+                const num = document.createElement("span");
+                num.className = "num";
+                num.textContent = step.done ? "\u2713" : String(step.step);
+                const lbl = document.createElement("span");
+                lbl.textContent = step.title;
+                btn.append(num, lbl);
+
+                btn.addEventListener("click", function () {
+                    const target = document.getElementById("rmStepRow" + step.step);
+                    if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+                strip.appendChild(btn);
+            });
+
+            const endArrow = document.createElement("span");
+            const allDone = steps.length && steps.every(function (s) { return s.done; });
+            endArrow.className = "rm-flow-arrow" + (allDone ? " done" : "");
+            endArrow.innerHTML = "&rarr;";
+            strip.appendChild(endArrow);
+
+            const goalCap = document.createElement("span");
+            goalCap.className = "rm-flow-cap goal";
+            goalCap.textContent = "GOAL: " + (targetRole || "Job Ready");
+            strip.appendChild(goalCap);
+        }
+
+        function renderLine(rm) {
+            const wrap = document.getElementById("rmLineWrap");
+            wrap.innerHTML = "";
+            const steps = rm.steps || [];
+
+            const startEnd = document.createElement("div");
+            startEnd.className = "rm-line-end start";
+            startEnd.innerHTML = '<i class="bi bi-person-circle"></i> START &middot; YOUR PROFILE';
+            wrap.appendChild(startEnd);
+
+            steps.forEach(function (step) {
+                const stateCls = step.done ? "done" : (step.status === "next" ? "next" : "");
+
+                // Vertical directional arrow connector before each step
+                const conn = document.createElement("div");
+                conn.className = "rm-connector " + stateCls;
+                conn.innerHTML = '<span class="rm-connector-bar"></span><span class="rm-connector-arrow">&darr;</span>';
+                wrap.appendChild(conn);
+
+                const row = document.createElement("article");
+                row.id = "rmStepRow" + step.step;
+                row.className = "rm-step-row " + stateCls;
+
+                const nodeCol = document.createElement("div");
+                nodeCol.className = "rm-node-col";
+                const circle = document.createElement("div");
+                circle.className = "rm-node-circle";
+                circle.textContent = step.done ? "\u2713" : String(step.step);
+                nodeCol.appendChild(circle);
+
+                const card = document.createElement("div");
+                card.className = "rm-step-card";
+
+                const head = document.createElement("div");
+                head.className = "rm-step-head";
+
+                const headLeft = document.createElement("div");
+                const meta = document.createElement("div");
+                meta.className = "rm-step-meta";
+
+                const code = document.createElement("span");
+                code.className = "rm-step-code";
+                code.textContent = "STEP " + String(step.step).padStart(2, "0");
+                meta.appendChild(code);
+
+                const statusPill = document.createElement("span");
+                if (step.done) {
+                    statusPill.className = "badge-soft badge-success";
+                    statusPill.textContent = step.known ? "Already Known" : "Completed";
+                } else if (step.status === "next") {
+                    statusPill.className = "badge-soft badge-primary";
+                    statusPill.textContent = "Learn Next";
+                } else {
+                    statusPill.className = "badge-soft badge-neutral";
+                    statusPill.textContent = "Up Next";
+                }
+                meta.appendChild(statusPill);
+
+                const title = document.createElement("h4");
+                title.className = "rm-step-title";
+                title.textContent = step.title;
+                headLeft.append(meta, title);
+
+                const headRight = document.createElement("div");
+                headRight.className = "rm-step-controls";
+
+                const dur = document.createElement("span");
+                dur.className = "rm-duration-tag";
+                dur.textContent = step.duration || "1-2 Weeks";
+
+                const lbl = document.createElement("label");
+                lbl.className = "rm-done-toggle";
+                const cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = Boolean(step.done);
+                cb.addEventListener("change", function () {
+                    toggleStep(rm.roadmap_id, step.step, cb.checked);
+                });
+                const cbTxt = document.createElement("span");
+                cbTxt.textContent = step.done ? "Done" : "Mark Done";
+                lbl.append(cb, cbTxt);
+
+                headRight.append(dur, lbl);
+                head.append(headLeft, headRight);
+                card.appendChild(head);
+
+                if (Array.isArray(step.topics) && step.topics.length) {
+                    const topicsWrap = document.createElement("div");
+                    topicsWrap.className = "rm-topics";
+                    step.topics.forEach(function (topic) {
+                        const t = document.createElement("span");
+                        t.className = "rm-topic-chip";
+                        t.textContent = topic;
+                        topicsWrap.appendChild(t);
+                    });
+                    card.appendChild(topicsWrap);
+                }
+
+                if (step.why) {
+                    const why = document.createElement("p");
+                    why.className = "rm-step-why";
+                    why.textContent = step.why;
+                    card.appendChild(why);
+                }
+
+                if (step.project) {
+                    const proj = document.createElement("div");
+                    proj.className = "rm-project-box";
+                    const pLbl = document.createElement("span");
+                    pLbl.className = "rm-project-label";
+                    pLbl.textContent = "PRACTICE:";
+                    const pTxt = document.createElement("span");
+                    pTxt.textContent = step.project;
+                    proj.append(pLbl, pTxt);
+                    card.appendChild(proj);
+                }
+
+                row.append(nodeCol, card);
+                wrap.appendChild(row);
+            });
+
+            const allDone = steps.length && steps.every(function (s) { return s.done; });
+            const endConn = document.createElement("div");
+            endConn.className = "rm-connector " + (allDone ? "done" : "");
+            endConn.innerHTML = '<span class="rm-connector-bar"></span><span class="rm-connector-arrow">&darr;</span>';
+            wrap.appendChild(endConn);
+
+            const goalEnd = document.createElement("div");
+            goalEnd.className = "rm-line-end goal";
+            const trophy = document.createElement("i");
+            trophy.className = "bi bi-trophy-fill";
+            const goalTxt = document.createTextNode(" GOAL \u00B7 " + (rm.target_role || "JOB READY").toUpperCase());
+            goalEnd.append(trophy, goalTxt);
+            wrap.appendChild(goalEnd);
+        }
+
+        function renderRoadmap(rm) {
+            if (!rm) {
+                emptyState.classList.remove("hidden");
+                resultWrap.classList.add("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+            resultWrap.classList.remove("hidden");
+
+            const summaryEl = document.getElementById("rmSummaryText");
+            summaryEl.textContent = rm.summary || "";
+            summaryEl.classList.toggle("hidden", !rm.summary);
+
+            renderChips(document.getElementById("rmKnownChips"), rm.known_skills, "badge-success", "No matching skills yet — update your profile.");
+            renderChips(document.getElementById("rmGapChips"), rm.priority_gaps, "badge-warning", "No gaps listed.");
+            renderFlowStrip(rm.steps || [], rm.target_role);
+            renderLine(rm);
+            updateSummaryMetrics(rm);
+        }
+
+        async function toggleStep(roadmapId, stepNumber, done) {
+            try {
+                const res = await fetch("/api/roadmap/" + roadmapId + "/step", {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ step: stepNumber, done: done }),
+                });
+                const data = await res.json().catch(function () { return {}; });
+                if (!res.ok) throw new Error(data.detail || "Could not save progress.");
+                activeRoadmap = data.roadmap;
+                renderRoadmap(activeRoadmap);
+            } catch (err) {
+                setError(err.message);
+            }
+        }
+
+        document.querySelectorAll(".rm-role-chip").forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                roleInput.value = chip.dataset.role || "";
+                roleInput.focus();
+            });
+        });
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            setError("");
+            const targetRole = roleInput.value.trim();
+            if (!targetRole) {
+                setError("Please enter the job role you want to target.");
+                roleInput.focus();
+                return;
+            }
+
+            setLoading(true, targetRole);
+            try {
+                const res = await fetch("/api/roadmap/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        target_role: targetRole,
+                        experience_level: levelSelect.value,
+                    }),
+                });
+                const data = await res.json().catch(function () { return {}; });
+                if (!res.ok) throw new Error(data.detail || "Failed to generate roadmap.");
+                activeRoadmap = data.roadmap;
+                savedRoadmaps = data.saved_roadmaps || [activeRoadmap];
+                renderSavedList();
+                renderRoadmap(activeRoadmap);
+                resultWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        if (IS_AUTHED) {
+            fetch("/api/roadmap/health")
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (!ollamaBadge) return;
+                    ollamaBadge.textContent = d.ollama_online
+                        ? "Ollama Online \u00B7 " + d.model
+                        : "Ollama Idle \u00B7 " + d.model;
+                    ollamaBadge.className = "badge-soft " + (d.ollama_online ? "badge-success" : "badge-neutral");
+                })
+                .catch(function () {});
+        }
+
+        renderSavedList();
+        renderRoadmap(activeRoadmap);
+    })();
+</script>
+{% endblock %}
