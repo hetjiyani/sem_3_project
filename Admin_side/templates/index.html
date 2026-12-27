@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console | Job360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("job360-admin-nf-theme") || "dark";
+                document.documentElement.setAttribute("data-bs-theme", saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+
+<div class="ad-layout">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="ad-sidebar d-none d-lg-flex flex-column p-3">
+        <div class="d-flex align-items-center gap-2 px-2 pb-3 mb-3 border-bottom border-white border-opacity-10">
+            <span class="ad-brand-badge"><i class="bi bi-shield-check"></i></span>
+            <div class="lh-sm">
+                <div class="fw-bold text-white fs-6 ad-brand-wordmark">JOB360 <span style="color: #60a5fa;">ADMIN</span></div>
+                <small class="text-white-50">Control Center</small>
+            </div>
+        </div>
+
+        <div class="ad-nav-section">Workspace</div>
+        <nav class="nav flex-column gap-1 ad-nav" role="tablist">
+            <button type="button" class="nav-link ad-nav-btn active" data-tab="overview">
+                <span class="ad-nav-icon"><i class="bi bi-grid-1x2-fill"></i></span>
+                <span class="flex-grow-1">Overview</span>
+            </button>
+            <button type="button" class="nav-link ad-nav-btn" data-tab="users">
+                <span class="ad-nav-icon"><i class="bi bi-people-fill"></i></span>
+                <span class="flex-grow-1">Users</span>
+                <span class="ad-nav-count" id="navUsersCount">0</span>
+            </button>
+            <button type="button" class="nav-link ad-nav-btn" data-tab="activity">
+                <span class="ad-nav-icon"><i class="bi bi-activity"></i></span>
+                <span class="flex-grow-1">Activity &amp; Time</span>
+            </button>
+        </nav>
+
+        <div class="ad-nav-section mt-3">Moderation</div>
+        <nav class="nav flex-column gap-1 ad-nav" role="tablist">
+            <button type="button" class="nav-link ad-nav-btn" data-tab="notifications">
+                <span class="ad-nav-icon"><i class="bi bi-bell-fill"></i></span>
+                <span class="flex-grow-1">Notifications</span>
+            </button>
+            <button type="button" class="nav-link ad-nav-btn" data-tab="blocked">
+                <span class="ad-nav-icon"><i class="bi bi-slash-circle-fill"></i></span>
+                <span class="flex-grow-1">Blocked Emails</span>
+                <span class="ad-nav-count ad-nav-count-danger" id="navBlockedCount">0</span>
+            </button>
+        </nav>
+
+        <div class="mt-auto pt-3 border-top border-white border-opacity-10">
+            <div class="ad-admin-card d-flex align-items-center gap-2 mb-2">
+                <span class="ad-avatar ad-avatar-sm">{{ (admin.full_name or 'A')[0]|upper }}</span>
+                <div class="min-w-0 lh-sm">
+                    <div class="fw-semibold text-white small text-truncate">{{ admin.full_name }}</div>
+                    <div class="text-white-50 text-truncate" style="font-size: 0.72rem;">{{ admin.email }}</div>
+                </div>
+            </div>
+            <a href="/logout" class="btn ad-logout-btn btn-sm w-100">
+                <i class="bi bi-box-arrow-left me-1"></i> Log Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- MOBILE OFFCANVAS SIDEBAR -->
+    <div class="offcanvas offcanvas-start ad-offcanvas" tabindex="-1" id="mobileSidebar" aria-label="Admin menu">
+        <div class="offcanvas-header border-bottom border-white border-opacity-10">
+            <div class="d-flex align-items-center gap-2">
+                <span class="ad-brand-badge"><i class="bi bi-shield-check"></i></span>
+                <span class="fw-bold text-white ad-brand-wordmark">JOB360 <span style="color: #60a5fa;">ADMIN</span></span>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="ad-nav-section">Workspace</div>
+            <nav class="nav flex-column gap-1 ad-nav">
+                <button type="button" class="nav-link ad-nav-btn active" data-tab="overview" data-bs-dismiss="offcanvas">
+                    <span class="ad-nav-icon"><i class="bi bi-grid-1x2-fill"></i></span><span>Overview</span>
+                </button>
+                <button type="button" class="nav-link ad-nav-btn" data-tab="users" data-bs-dismiss="offcanvas">
+                    <span class="ad-nav-icon"><i class="bi bi-people-fill"></i></span><span>Users</span>
+                </button>
+                <button type="button" class="nav-link ad-nav-btn" data-tab="activity" data-bs-dismiss="offcanvas">
+                    <span class="ad-nav-icon"><i class="bi bi-activity"></i></span><span>Activity &amp; Time</span>
+                </button>
+            </nav>
+            <div class="ad-nav-section mt-3">Moderation</div>
+            <nav class="nav flex-column gap-1 ad-nav">
+                <button type="button" class="nav-link ad-nav-btn" data-tab="notifications" data-bs-dismiss="offcanvas">
+                    <span class="ad-nav-icon"><i class="bi bi-bell-fill"></i></span><span>Notifications</span>
+                </button>
+                <button type="button" class="nav-link ad-nav-btn" data-tab="blocked" data-bs-dismiss="offcanvas">
+                    <span class="ad-nav-icon"><i class="bi bi-slash-circle-fill"></i></span><span>Blocked Emails</span>
+                </button>
+            </nav>
+            <div class="mt-auto pt-3 border-top border-white border-opacity-10">
+                <div class="ad-admin-card d-flex align-items-center gap-2 mb-2">
+                    <span class="ad-avatar ad-avatar-sm">{{ (admin.full_name or 'A')[0]|upper }}</span>
+                    <div class="min-w-0 lh-sm">
+                        <div class="text-white small fw-semibold text-truncate">{{ admin.full_name }}</div>
+                        <div class="text-white-50 text-truncate" style="font-size: 0.72rem;">{{ admin.email }}</div>
+                    </div>
+                </div>
+                <a href="/logout" class="btn ad-logout-btn btn-sm w-100"><i class="bi bi-box-arrow-left me-1"></i> Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="ad-main flex-grow-1 min-w-0">
+        <!-- TOP HEADER -->
+        <header class="ad-topbar sticky-top px-3 px-lg-4 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+                <button type="button" class="btn ad-nav-action-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Open menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div class="min-w-0">
+                    <h1 class="h5 fw-semibold mb-0 text-truncate" id="pageTitle">Overview</h1>
+                    <p class="small text-body-secondary mb-0 d-none d-sm-block text-truncate" id="pageSub">Live snapshot of users, activity, and time spent</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <button type="button" class="btn ad-nav-action-btn" id="themeToggleBtn" title="Switch color theme">
+                    <i class="bi bi-sun me-1"></i><span>Light</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="container-fluid p-3 p-lg-4 ad-container">
+            <!-- TAB 1: OVERVIEW -->
+            <section class="ad-panel active" data-panel="overview">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="card border-0 shadow-sm h-100 ad-kpi-card">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="ad-kpi-icon bg-primary-subtle text-primary"><i class="bi bi-people-fill"></i></span>
+                                <div>
+                                    <div class="small text-body-secondary fw-medium">Total Users</div>
+                                    <div class="fs-4 fw-bold lh-sm" id="kpiTotalUsers">0</div>
+                                    <div class="small text-success" id="kpiActiveNow">0 online now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="card border-0 shadow-sm h-100 ad-kpi-card">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="ad-kpi-icon bg-warning-subtle text-warning"><i class="bi bi-pause-circle-fill"></i></span>
+                                <div>
+                                    <div class="small text-body-secondary fw-medium">Suspended</div>
+                                    <div class="fs-4 fw-bold lh-sm" id="kpiSuspended">0</div>
+                                    <div class="small text-body-secondary">Locked accounts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="card border-0 shadow-sm h-100 ad-kpi-card">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="ad-kpi-icon bg-danger-subtle text-danger"><i class="bi bi-slash-circle-fill"></i></span>
+                                <div>
+                                    <div class="small text-body-secondary fw-medium">Blocked Emails</div>
+                                    <div class="fs-4 fw-bold lh-sm" id="kpiBlocked">0</div>
+                                    <div class="small text-body-secondary">No login/signup</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="card border-0 shadow-sm h-100 ad-kpi-card">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="ad-kpi-icon bg-success-subtle text-success"><i class="bi bi-clock-history"></i></span>
+                                <div>
+                                    <div class="small text-body-secondary fw-medium">Time Spent</div>
+                                    <div class="fs-4 fw-bold lh-sm" id="kpiTotalTime">0s</div>
+                                    <div class="small text-body-secondary" id="kpiTodayTime">0s today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl">
+                        <div class="card border-0 shadow-sm h-100 ad-kpi-card">
+                            <div class="card-body d-flex align-items-center gap-3">
+                                <span class="ad-kpi-icon bg-info-subtle text-info"><i class="bi bi-bell-fill"></i></span>
+                                <div>
+                                    <div class="small text-body-secondary fw-medium">Alerts Sent</div>
+                                    <div class="fs-4 fw-bold lh-sm" id="kpiSentNotifs">0</div>
+                                    <div class="small text-body-secondary">Admin messages</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <h2 class="h6 fw-bold mb-0"><i class="bi bi-bar-chart-line me-2 text-primary"></i>Top Users by Time Spent</h2>
+                                <small class="text-body-secondary">Tracked automatically while users browse Job360</small>
+                            </div>
+                            <div class="card-body px-4 py-3" id="topUsersList"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <h2 class="h6 fw-bold mb-0"><i class="bi bi-clock me-2 text-success"></i>Recent Activity</h2>
+                                <small class="text-body-secondary">Latest sign-ins, visits, and updates</small>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush ad-scroll-feed" id="overviewActivityList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: USERS -->
+            <section class="ad-panel" data-panel="users">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom py-3 px-4">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-md">
+                                <h2 class="h6 fw-bold mb-0">All Users</h2>
+                                <small class="text-body-secondary">Check activity, send alerts, suspend, block emails, or remove accounts</small>
+                            </div>
+                            <div class="col-12 col-sm-7 col-md-auto">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input id="userSearch" type="text" class="form-control" placeholder="Search name or email..." style="min-width: 210px;">
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-5 col-md-auto">
+                                <select id="userStatusFilter" class="form-select form-select-sm">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="suspended">Suspended</option>
+                                    <option value="blocked">Email Blocked</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">User</th>
+                                    <th>Status</th>
+                                    <th>Time Spent</th>
+                                    <th>Logins &amp; Last Seen</th>
+                                    <th class="text-end pe-4">Quick Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: NOTIFICATIONS -->
+            <section class="ad-panel" data-panel="notifications">
+                <div class="row g-3 align-items-start">
+                    <div class="col-12 col-lg-5">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2 flex-wrap">
+                                    <div>
+                                        <h2 class="h6 fw-bold mb-0"><i class="bi bi-send-fill me-2 text-primary"></i>Send Notification</h2>
+                                        <small class="text-body-secondary">In-app bell + optional email from <code>hetjiyanipro@gmail.com</code></small>
+                                    </div>
+                                    <span id="emailStatusBadge" class="badge bg-secondary-subtle text-secondary">Checking email...</span>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="sendNotifForm" class="vstack gap-3">
+                                    <div class="form-check form-switch">
+                                        <input id="notifBroadcast" class="form-check-input" type="checkbox" role="switch">
+                                        <label class="form-check-label fw-medium small" for="notifBroadcast">Broadcast to ALL users</label>
+                                    </div>
+                                    <div id="notifUserField">
+                                        <label for="notifUserSelect" class="form-label small fw-semibold">Choose User</label>
+                                        <select id="notifUserSelect" class="form-select"></select>
+                                    </div>
+                                    <div>
+                                        <label for="notifSeverity" class="form-label small fw-semibold">Message Type</label>
+                                        <select id="notifSeverity" class="form-select">
+                                            <option value="info">Info (Blue)</option>
+                                            <option value="success">Success (Green)</option>
+                                            <option value="warning">Warning (Amber)</option>
+                                            <option value="danger">Urgent (Red)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="notifTitle" class="form-label small fw-semibold">Title</label>
+                                        <input id="notifTitle" type="text" class="form-control" required placeholder="e.g. Scheduled Update">
+                                    </div>
+                                    <div>
+                                        <label for="notifMessage" class="form-label small fw-semibold">Message</label>
+                                        <textarea id="notifMessage" class="form-control" rows="4" required placeholder="Write a clear message..."></textarea>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input id="notifSendEmail" class="form-check-input" type="checkbox" role="switch" checked>
+                                        <label class="form-check-label fw-medium small" for="notifSendEmail">
+                                            Also send email from <code>hetjiyanipro@gmail.com</code>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary fw-semibold">
+                                        <i class="bi bi-send me-1"></i> Send Notification
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-7">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <h2 class="h6 fw-bold mb-0"><i class="bi bi-inbox me-2 text-success"></i>Sent History</h2>
+                                <small class="text-body-secondary">See which users have read your messages</small>
+                            </div>
+                            <div class="list-group list-group-flush ad-scroll-feed" id="sentNotifsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ACTIVITY & TIME -->
+            <section class="ad-panel" data-panel="activity">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-transparent border-bottom py-3 px-4">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-md">
+                                <h2 class="h6 fw-bold mb-0">Activity Timeline</h2>
+                                <small class="text-body-secondary">Every sign-in, page visit, and key user action</small>
+                            </div>
+                            <div class="col-12 col-md-auto">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input id="activitySearch" type="text" class="form-control" placeholder="Filter email, action, page..." style="min-width: 240px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">User</th>
+                                    <th>Action</th>
+                                    <th>Page</th>
+                                    <th class="pe-4">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: BLOCKED EMAILS -->
+            <section class="ad-panel" data-panel="blocked">
+                <div class="row g-3 align-items-start">
+                    <div class="col-12 col-lg-5">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <h2 class="h6 fw-bold mb-0"><i class="bi bi-shield-x me-2 text-danger"></i>Block an Email</h2>
+                                <small class="text-body-secondary">Stops sign-in and blocks new registrations immediately</small>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="blockEmailForm" class="vstack gap-3">
+                                    <div>
+                                        <label for="blockEmailInput" class="form-label small fw-semibold">Email Address</label>
+                                        <input id="blockEmailInput" type="email" class="form-control" required placeholder="spam@example.com">
+                                    </div>
+                                    <div>
+                                        <label for="blockReasonInput" class="form-label small fw-semibold">Reason (Optional)</label>
+                                        <input id="blockReasonInput" type="text" class="form-control" placeholder="e.g. Policy violation">
+                                    </div>
+                                    <button type="submit" class="btn btn-danger fw-semibold">
+                                        <i class="bi bi-slash-circle me-1"></i> Block Email
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-7">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-transparent border-bottom py-3 px-4">
+                                <h2 class="h6 fw-bold mb-0">Blocked Email List</h2>
+                                <small class="text-body-secondary">Click Unblock to allow access again</small>
+                            </div>
+                            <div class="list-group list-group-flush ad-scroll-feed" id="blockedList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- MODAL: USER ACTIVITY DETAIL -->
+<div class="modal fade" id="activityModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0" id="actModalTitle">User Activity</h5>
+                    <small class="text-body-secondary" id="actModalSub"></small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="actModalBody"></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: QUICK NOTIFY -->
+<div class="modal fade" id="notifyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content border-0 shadow" id="quickNotifForm">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="qNotifHead">Send Notification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body vstack gap-3">
+                <input type="hidden" id="qNotifUserId">
+                <div>
+                    <label for="qNotifSeverity" class="form-label small fw-semibold">Type</label>
+                    <select id="qNotifSeverity" class="form-select">
+                        <option value="info">Info</option>
+                        <option value="success">Success</option>
+                        <option value="warning">Warning</option>
+                        <option value="danger">Urgent</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="qNotifTitle" class="form-label small fw-semibold">Title</label>
+                    <input id="qNotifTitle" type="text" class="form-control" required placeholder="Notification title">
+                </div>
+                <div>
+                    <label for="qNotifMessage" class="form-label small fw-semibold">Message</label>
+                    <textarea id="qNotifMessage" class="form-control" rows="4" required placeholder="Write message..."></textarea>
+                </div>
+                <div class="form-check form-switch">
+                    <input id="qNotifSendEmail" class="form-check-input" type="checkbox" role="switch" checked>
+                    <label class="form-check-label fw-medium small" for="qNotifSendEmail">
+                        Also send email from <code>hetjiyanipro@gmail.com</code>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Send</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: SUSPEND -->
+<div class="modal fade" id="suspendModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content border-0 shadow" id="suspendForm">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="susHead">Suspend User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body vstack gap-3">
+                <input type="hidden" id="susUserId">
+                <p id="susDesc" class="small text-body-secondary mb-0"></p>
+                <div>
+                    <label for="susReason" class="form-label small fw-semibold">Reason (shown to user)</label>
+                    <input id="susReason" type="text" class="form-control" placeholder="e.g. Suspicious activity">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-warning fw-semibold">Suspend Account</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: DELETE USER -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content border-0 shadow" id="deleteForm">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold text-danger">Delete User Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body vstack gap-3">
+                <input type="hidden" id="delUserId">
+                <p id="delDesc" class="small text-body-secondary mb-0"></p>
+                <div class="form-check">
+                    <input id="delAlsoBlock" type="checkbox" class="form-check-input">
+                    <label class="form-check-label small fw-medium" for="delAlsoBlock">Also block this email from signing up again</label>
+                </div>
+                <div>
+                    <label for="delReason" class="form-label small fw-semibold">Block reason (optional)</label>
+                    <input id="delReason" type="text" class="form-control" placeholder="e.g. Account terminated">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger fw-semibold">Delete Permanently</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- BOOTSTRAP 5 TOAST STACK -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastStack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
