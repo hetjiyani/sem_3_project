@@ -1,0 +1,84 @@
+{
+    "LOCATION": "Ahmedabad",
+    "SCROLL_LIMIT": 300,
+    "AUTO_SYNC_DB": true,
+    "HEADLESS": false,
+    "JOB_CATEGORIES": {
+        "AI / ML": [
+            "AI Engineer",
+            "Machine Learning Engineer",
+            "AI Developer"
+        ],
+        "Software Development": [
+            "Software Engineer",
+            "Software Developer",
+            "SDE"
+        ],
+        "Data": [
+            "Data Scientist",
+            "Data Analyst",
+            "Data Engineer"
+        ],
+        "Web Development": [
+            "Web Developer",
+            "Full Stack Developer",
+            "Web Engineer"
+        ],
+        "Backend Development": [
+            "Backend Developer",
+            "Backend Engineer"
+        ],
+        "Frontend Development": [
+            "Frontend Developer",
+            "UI Developer"
+        ],
+        "Mobile Development": [
+            "Mobile App Developer",
+            "Android Developer",
+            "iOS Developer"
+        ],
+        "Cloud / DevOps": [
+            "Cloud Engineer",
+            "DevOps Engineer",
+            "Site Reliability Engineer"
+        ],
+        "Cybersecurity": [
+            "Security Engineer",
+            "Cybersecurity Analyst"
+        ],
+        "Database": [
+            "Database Engineer",
+            "Database Administrator"
+        ],
+        "Testing / QA": [
+            "QA Engineer",
+            "Software Test Engineer",
+            "Automation Engineer"
+        ],
+        "Research": [
+            "Research Engineer",
+            "Research Scientist"
+        ],
+        "Product": [
+            "Product Manager",
+            "Associate Product Manager"
+        ],
+        "UI / UX Design": [
+            "UI Designer",
+            "UX Designer",
+            "Product Designer"
+        ],
+        "Embedded Systems": [
+            "Embedded Engineer",
+            "Firmware Engineer"
+        ],
+        "Blockchain": [
+            "Blockchain Developer",
+            "Web3 Developer"
+        ],
+        "IT / Support": [
+            "IT Support Engineer",
+            "System Administrator"
+        ]
+    }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job360 Developer Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("job360-dev-theme") || "dark";
+                document.documentElement.setAttribute("data-theme", saved);
+                document.documentElement.setAttribute("data-bs-theme", saved);
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="/static/css/dev.css">
+</head>
+<body>
+
+<div class="dev-shell">
+    <div class="overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="devSidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+                <i class="bi bi-code-slash"></i>
+            </span>
+            <div>
+                <span class="brand-name">JOB360 <span class="brand-accent">DEV</span></span>
+                <span class="brand-sub">Developer Panel</span>
+            </div>
+        </a>
+
+        <div class="nav-heading">EXPLORER / WORKSPACE</div>
+        <nav class="side-nav" role="tablist">
+            <button type="button" class="nav-btn active" data-tab="config">
+                <span class="dev-nav-icon"><i class="bi bi-sliders"></i></span>
+                <span class="nav-label">Scraper Settings</span>
+                <span class="nav-file">start.py</span>
+            </button>
+            <button type="button" class="nav-btn" data-tab="runner">
+                <span class="dev-nav-icon"><i class="bi bi-terminal-fill"></i></span>
+                <span class="nav-label">Live Runner</span>
+                <span class="nav-file">stdout</span>
+            </button>
+        </nav>
+
+        <div class="nav-heading mt-3">EXPLORER / DATA</div>
+        <nav class="side-nav" role="tablist">
+            <button type="button" class="nav-btn" data-tab="sync">
+                <span class="dev-nav-icon"><i class="bi bi-arrow-repeat"></i></span>
+                <span class="nav-label">Import JSON</span>
+                <span class="nav-file">*.json</span>
+            </button>
+            <button type="button" class="nav-btn" data-tab="browser">
+                <span class="dev-nav-icon"><i class="bi bi-database-fill"></i></span>
+                <span class="nav-label">Database</span>
+                <span class="nav-file">mysql</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="db-pill" id="dbHealthPill">
+                <span class="dot" id="dbHealthDot"></span>
+                <div>
+                    <strong id="dbNameLabel">{{ db_name }}</strong>
+                    <small id="dbHealthText">Checking connection...</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 id="pageTitle">Scraper Settings</h1>
+                    <p id="pageSubtitle">Manage location, scroll depth, and job search keywords</p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span class="status-chip" id="globalRunStatus">Idle</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="themeToggle">
+                    <i class="bi bi-sun me-1"></i>Light Mode
+                </button>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- TAB 1: CONFIG -->
+            <section class="tab-panel active" data-panel="config">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2><i class="bi bi-gear-fill me-2 text-primary"></i>General Settings</h2>
+                            <p>Changes apply to both this panel and <code>python start.py</code>.</p>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn btn-secondary" id="resetConfigBtn">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                            </button>
+                            <button type="button" class="btn btn-primary" id="saveConfigBtn">
+                                <i class="bi bi-check2-circle me-1"></i>Save Changes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="field">
+                            <label for="cfgLocation">Target Location</label>
+                            <input id="cfgLocation" type="text" class="input" placeholder="e.g. Ahmedabad">
+                        </div>
+                        <div class="field">
+                            <label for="cfgScrollLimit">Scroll Limit</label>
+                            <input id="cfgScrollLimit" type="number" min="1" max="2000" class="input" placeholder="300">
+                        </div>
+                    </div>
+
+                    <div class="toggles-row">
+                        <label class="toggle-item">
+                            <input id="cfgAutoSync" type="checkbox">
+                            <span><strong>Auto-save to database</strong><small>Store new jobs in <code>{{ db_name }}</code> after each search</small></span>
+                        </label>
+                        <label class="toggle-item">
+                            <input id="cfgHeadless" type="checkbox">
+                            <span><strong>Run Chrome hidden</strong><small>Keep browser window closed in the background</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="section-bar">
+                    <div>
+                        <h2>Job Categories <span class="count-muted">(<span id="catCount">0</span>)</span></h2>
+                        <p>Add or remove keywords, or tick categories to scrape only what you need.</p>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="btn btn-ghost btn-sm" id="selectAllCatsBtn">Select all</button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="clearAllCatsBtn">Clear</button>
+                        <button type="button" class="btn btn-secondary" id="runSelectedBtn">
+                            <i class="bi bi-play me-1"></i>Run Selected
+                        </button>
+                        <button type="button" class="btn btn-primary" id="runAllBtn">
+                            <i class="bi bi-lightning-charge-fill me-1"></i>Run All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cat-grid" id="categoriesGrid"></div>
+            </section>
+
+            <!-- TAB 2: LIVE RUNNER -->
+            <section class="tab-panel" data-panel="runner">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <small>Status</small>
+                        <strong id="runStateLabel">Idle</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Progress</small>
+                        <strong id="runProgressText">0 / 0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Category</small>
+                        <strong id="runCurrentCat">&mdash;</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Keyword</small>
+                        <strong id="runCurrentKw">&mdash;</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2><i class="bi bi-terminal-fill me-2 text-primary"></i>Activity Log</h2>
+                            <p>Live progress updates while Chrome extracts LinkedIn jobs.</p>
+                        </div>
+                        <div class="actions">
+                            <button type="button" class="btn btn-primary" id="runnerStartAllBtn">
+                                <i class="bi bi-play-fill me-1"></i>Start Full Scrape
+                            </button>
+                            <button type="button" class="btn btn-danger" id="runnerStopBtn" disabled>
+                                <i class="bi bi-stop-fill me-1"></i>Stop
+                            </button>
+                        </div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="runProgressBar" style="width: 0%;"></div>
+                    </div>
+                    <p class="error-banner hidden" id="runErrorBanner"></p>
+                    <div class="term-window" id="termWindow">
+                        <div class="term-bar">
+                            <div class="term-dots" aria-hidden="true">
+                                <span class="td-red"></span>
+                                <span class="td-amber"></span>
+                                <span class="td-green"></span>
+                            </div>
+                            <span class="term-title">scraper@job360:~/developer_side &mdash; python start.py</span>
+                            <span class="term-badge" id="termLiveBadge">IDLE</span>
+                        </div>
+                        <pre class="log-console" id="logConsole">$ waiting for scraper to start...</pre>
+                        <div class="term-prompt" aria-hidden="true">
+                            <span class="tp-user">dev@job360</span>:<span class="tp-path">~/scraper</span>$ <span class="tp-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: JSON SYNC -->
+            <section class="tab-panel" data-panel="sync">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2><i class="bi bi-file-earmark-code-fill me-2 text-primary"></i>Import JSON Files</h2>
+                            <p id="jsonFolderPath">Checking developer_side/linkedin_json...</p>
+                        </div>
+                        <div class="actions">
+                            <label class="inline-check">
+                                <input type="checkbox" id="syncUpdateExisting" checked>
+                                <span>Update existing jobs</span>
+                            </label>
+                            <button type="button" class="btn btn-secondary" id="refreshJsonBtn">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                            </button>
+                            <button type="button" class="btn btn-primary" id="importAllJsonBtn">
+                                <i class="bi bi-cloud-arrow-down-fill me-1"></i>Import All
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>File</th>
+                                    <th>Target Table</th>
+                                    <th>Jobs</th>
+                                    <th>Size</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="jsonFilesBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="syncResultBox" class="sync-result hidden"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: DATABASE BROWSER -->
+            <section class="tab-panel" data-panel="browser">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <small>Database</small>
+                        <strong>{{ db_name }}</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Total Jobs</small>
+                        <strong id="statTotalJobs">&mdash;</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Locations</small>
+                        <strong id="statLocations">&mdash;</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Tables</small>
+                        <strong>{{ tables|length }}</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2><i class="bi bi-table me-2 text-primary"></i>Stored Jobs</h2>
+                            <p>Select a category table to view, filter, or remove saved jobs.</p>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="refreshDbBtn">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                        </button>
+                    </div>
+
+                    <div class="table-pills" id="dbTablePills"></div>
+
+                    <div class="filter-row">
+                        <input id="dbSearchInput" type="text" class="input" placeholder="Search by title, company, or keyword...">
+                        <input id="dbLocationInput" type="text" class="input" placeholder="Filter by location...">
+                        <button type="button" class="btn btn-primary" id="dbSearchBtn">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Company</th>
+                                    <th>Location</th>
+                                    <th>Keyword</th>
+                                    <th>Posted</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="dbJobsBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="pager">
+                        <span id="dbResultMeta">Showing 0 jobs</span>
+                        <div class="actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="dbPrevBtn">Previous</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="dbNextBtn">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- IDE BOTTOM STATUS BAR -->
+        <footer class="ide-statusbar" aria-label="Developer environment status">
+            <div class="ide-sb-group">
+                <span class="ide-sb-item ide-sb-branch"><i class="bi bi-git"></i> main</span>
+                <span class="ide-sb-item"><i class="bi bi-database"></i> <span id="ideDbText">{{ db_name }}</span></span>
+                <span class="ide-sb-item" id="ideRunState"><i class="bi bi-circle-fill ide-sb-dot"></i> ready</span>
+            </div>
+            <div class="ide-sb-group d-none d-md-flex">
+                <span class="ide-sb-item">Python 3.12</span>
+                <span class="ide-sb-item">FastAPI :8001</span>
+                <span class="ide-sb-item">Selenium &middot; BS4</span>
+                <span class="ide-sb-item">UTF-8</span>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    window.DEV_META = {
+        dbName: {{ db_name | tojson }},
+        categoryToTable: {{ category_to_table | tojson }},
+        tables: {{ tables | tojson }}
+    };
+</script>
+<script src="/static/js/dev.js"></script>
+</body>
+</html>
