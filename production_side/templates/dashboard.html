@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Job360{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Your career overview{% endblock %}
+
+{% block content %}
+<section class="welcome-section">
+    <div>
+        {% set _first = nav_profile.name.split(' ')[0] if nav_profile is defined and nav_profile and nav_profile.name and nav_profile.name != 'My Profile' else '' %}
+        <h1>Welcome back{% if _first %}, {{ _first }}{% endif %}</h1>
+        <p>Your resume, jobs, skills, and interview progress in one place.</p>
+    </div>
+    <div class="welcome-date">
+        <span>Active Goal</span>
+        <strong>AI / ML Engineer</strong>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats-grid" aria-label="Career Metrics">
+    <div class="stat-card">
+        <div class="stat-icon blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+            </svg>
+        </div>
+        <div>
+            <p>Resume Score</p>
+            <h3>82<small>/100</small></h3>
+            <span class="stat-meta">+6 pts after keyword pass</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            </svg>
+        </div>
+        <div>
+            <p>Jobs Saved</p>
+            <h3>12</h3>
+            <span class="stat-meta">4 active applications</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+        </div>
+        <div>
+            <p>Skills Tracked</p>
+            <h3>14</h3>
+            <span class="stat-meta">3 priority gaps remaining</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+        </div>
+        <div>
+            <p>Mock Interviews</p>
+            <h3>5</h3>
+            <span class="stat-meta">Avg readiness 78%</span>
+        </div>
+    </div>
+</section>
+
+<!-- CORE MODULES -->
+<div class="section-heading">
+    <div>
+        <h3>Your Career Modules</h3>
+        <p>Launch any tool below to continue building your career profile</p>
+    </div>
+    <span class="badge-soft badge-primary">7 tools active</span>
+</div>
+
+<section class="feature-grid">
+    <a href="/profile" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M5 20a7 7 0 0 1 14 0"></path>
+                </svg>
+            </div>
+            <span class="feature-tag">Identity</span>
+        </div>
+        <h4>Profile Management</h4>
+        <p>Maintain your personal details, education, experience, skills, photo, and resume in one place.</p>
+        <span class="feature-link">Manage Profile &rarr;</span>
+    </a>
+
+    <a href="/resume" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <polyline points="9 15 11 17 15 13"></polyline>
+                </svg>
+            </div>
+            <span class="feature-tag">ATS</span>
+        </div>
+        <h4>Resume Optimizer</h4>
+        <p>Upload your resume, score it against a target job description, and review keyword gaps and suggestions.</p>
+        <span class="feature-link">Analyze Resume &rarr;</span>
+    </a>
+
+    <a href="/jobs" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                    <line x1="2" y1="13" x2="22" y2="13"></line>
+                </svg>
+            </div>
+            <span class="feature-tag">Opportunities</span>
+        </div>
+        <h4>Job Search</h4>
+        <p>Filter curated roles by skill match, work mode, experience level, and location with quick-save bookmarking.</p>
+        <span class="feature-link">Explore Jobs &rarr;</span>
+    </a>
+
+    <a href="/roadmap" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+            </div>
+            <span class="feature-tag">Growth</span>
+        </div>
+        <h4>Career Roadmap</h4>
+        <p>Follow milestone checklists tailored to your target role and see live progress as you complete each topic.</p>
+        <span class="feature-link">View Roadmap &rarr;</span>
+    </a>
+
+    <a href="/interview" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                </svg>
+            </div>
+            <span class="feature-tag">Practice</span>
+        </div>
+        <h4>Mock Interview</h4>
+        <p>Practice technical, behavioral, and system design questions with a live timer and self-review rubric.</p>
+        <span class="feature-link">Start Interview &rarr;</span>
+    </a>
+
+    <a href="/market-analysis" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                    <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+            </div>
+            <span class="feature-tag">Insights</span>
+        </div>
+        <h4>Market Analysis</h4>
+        <p>Compare salary ranges, hiring trends, fast-rising skills, and top hiring companies across tech hubs.</p>
+        <span class="feature-link">Explore Market &rarr;</span>
+    </a>
+
+    <a href="/agent" class="feature-card">
+        <div class="feature-top">
+            <div class="feature-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4"></path>
+                    <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                    <circle cx="9" cy="14" r="1.3"></circle>
+                    <circle cx="15" cy="14" r="1.3"></circle>
+                </svg>
+            </div>
+            <span class="feature-tag">Automation</span>
+        </div>
+        <h4>AI Agent</h4>
+        <p>Set automatic time triggers by role and area to get notified whenever matching LinkedIn jobs appear.</p>
+        <span class="feature-link">Configure Agent &rarr;</span>
+    </a>
+</section>
+
+<!-- BOTTOM SECTION -->
+<section class="bottom-grid">
+    <div class="bottom-card">
+        <h4>Readiness Progress</h4>
+        <p>Sample metrics across your active career preparation checklist.</p>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Profile Completeness</span>
+                <span>75%</span>
+            </div>
+            <div class="custom-progress">
+                <div class="progress-bar" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Resume ATS Optimization</span>
+                <span>82%</span>
+            </div>
+            <div class="custom-progress">
+                <div class="progress-bar green-bar" style="width: 82%;"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Roadmap Milestones</span>
+                <span>58%</span>
+            </div>
+            <div class="custom-progress">
+                <div class="progress-bar purple-bar" style="width: 58%;"></div>
+            </div>
+        </div>
+
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>Interview Practice Streak</span>
+                <span>45%</span>
+            </div>
+            <div class="custom-progress">
+                <div class="progress-bar orange-bar" style="width: 45%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-card">
+        <h4>Quick Actions</h4>
+        <p>Jump straight into high-impact tasks.</p>
+
+        <a href="/resume" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>Run ATS Resume Check</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+
+        <a href="/jobs" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Browse Matched Roles</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+
+        <a href="/interview" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            </svg>
+            <span>Start Mock Interview</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+
+        <a href="/roadmap" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Update Learning Milestones</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+
+        <a href="/market-analysis" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>View Market Benchmarks</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+
+        <a href="/agent" class="quick-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"></path>
+                <rect x="4" y="8" width="16" height="12" rx="3"></rect>
+                <circle cx="9" cy="14" r="1.3"></circle>
+                <circle cx="15" cy="14" r="1.3"></circle>
+            </svg>
+            <span>Configure AI Job Alert Agent</span>
+            <span class="quick-arrow">&rarr;</span>
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1148 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Job360{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block page_subtitle %}Manage your profile{% endblock %}
+
+{% block content %}
+<div class="stack-gap">
+
+    {% if db_error %}
+    <div class="panel-card" style="border-color: var(--danger-color); background: var(--danger-soft);">
+        <strong>Database Connection Warning:</strong> {{ db_error }}
+    </div>
+    {% endif %}
+
+    <!-- LINKEDIN-STYLE HERO CARD -->
+    <section class="li-hero-card">
+        <div class="li-cover" aria-hidden="true"></div>
+        <div class="li-hero-body">
+            <div class="li-hero-top">
+                <div class="li-avatar-wrap">
+                    <img src="{{ user.profile_image_path or '/static/images/default-avatar.svg' }}" alt="Profile Photo" id="profilePreview" class="li-avatar-img">
+                    <label for="profileImage" class="li-avatar-edit" title="Change profile photo" aria-label="Change profile photo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                    </label>
+                    <input type="file" id="profileImage" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a href="#personalInfoCard" class="btn btn-secondary btn-sm">Edit Intro</a>
+                    <a href="/resume" class="btn btn-primary btn-sm">Resume Optimizer</a>
+                </div>
+            </div>
+
+            <div class="li-hero-grid">
+                <div class="li-hero-info">
+                    <h1 id="bannerName">{{ user.full_name or 'Your Name' }}</h1>
+                    <p class="li-hero-headline" id="bannerHeadline">{{ user.professional_headline or 'Add a professional headline' }}</p>
+                    <div class="li-hero-meta">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <em id="bannerLocation" style="font-style: normal;">{{ user.location or 'Add location' }}</em>
+                        </span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <em id="bannerEmail" style="font-style: normal;">{{ user.email or 'Add email' }}</em>
+                        </span>
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <em id="bannerPhone" style="font-style: normal;">{{ user.phone_number or 'Add phone' }}</em>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="profile-completion-box">
+                    <div class="progress-label" style="margin-bottom: 6px;">
+                        <span>Profile Strength</span>
+                        <span id="completionPct">0%</span>
+                    </div>
+                    <div class="custom-progress">
+                        <div class="progress-bar green-bar" id="completionBar" style="width: 0%;"></div>
+                    </div>
+                    <span class="form-hint" id="completionHint" style="display: block; margin-top: 6px;">Add details to reach 100%.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL INFORMATION & ABOUT ME -->
+    <form id="profileForm">
+        <section class="panel-card" id="personalInfoCard">
+            <div class="li-section-head">
+                <div>
+                    <h3>Personal Information</h3>
+                    <p>Saved directly to the <code>profiles</code> table in MySQL.</p>
+                </div>
+                <span class="badge-soft badge-success">MySQL Synced</span>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input id="fullName" type="text" class="form-control" value="{{ user.full_name }}" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input id="email" type="email" class="form-control" value="{{ user.email }}" readonly style="opacity: 0.78; cursor: not-allowed;">
+                    <span class="form-hint">Linked to your login account (users.email).</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input id="phone" type="tel" class="form-control" value="{{ user.phone_number }}" placeholder="+91 98765 43210">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Location</label>
+                    <input id="location" type="text" class="form-control" value="{{ user.location }}" placeholder="City, State">
+                </div>
+
+                <div class="form-group col-span-2">
+                    <label class="form-label" for="headline">Professional Headline</label>
+                    <input id="headline" type="text" class="form-control" value="{{ user.professional_headline }}" placeholder="e.g. Aspiring AI / ML Engineer">
+                </div>
+
+                <div class="form-group col-span-2">
+                    <label class="form-label" for="about">About Me</label>
+                    <textarea id="about" class="form-control" rows="4" placeholder="Write a concise summary about your skills, interests, and career goals">{{ user.about_me }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 18px;">
+                <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Personal Info</button>
+            </div>
+        </section>
+    </form>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="panel-card" style="margin-top: 0;">
+        <div class="li-section-head">
+            <div>
+                <h3>Experience</h3>
+                <p>Internships, jobs, projects, and leadership roles.</p>
+            </div>
+            <button type="button" class="li-add-btn" id="addExperienceBtn" title="Add experience" aria-label="Add experience">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="li-entry-list" id="experienceList"></div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="panel-card" style="margin-top: 0;">
+        <div class="li-section-head">
+            <div>
+                <h3>Education</h3>
+                <p>Schools, degrees, fields of study, and grades.</p>
+            </div>
+            <button type="button" class="li-add-btn" id="addEducationBtn" title="Add education" aria-label="Add education">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="li-entry-list" id="educationList"></div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="panel-card" style="margin-top: 0;">
+        <div class="li-section-head">
+            <div>
+                <h3>Skills</h3>
+                <p>Technical tools, frameworks, and domain strengths.</p>
+            </div>
+            <button type="button" class="li-add-btn" id="addSkillBtn" title="Add skill" aria-label="Add skill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        <div id="skillList"></div>
+    </section>
+
+    <!-- LANGUAGES SECTION -->
+    <section class="panel-card" style="margin-top: 0;">
+        <div class="li-section-head">
+            <div>
+                <h3>Languages</h3>
+                <p>Languages you speak and your proficiency level.</p>
+            </div>
+            <button type="button" class="li-add-btn" id="addLanguageBtn" title="Add language" aria-label="Add language">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="li-entry-list" id="languageList"></div>
+    </section>
+
+    <!-- MY RESUME (IMAGE ONLY FOR OLLAMA VISION) -->
+    <section class="panel-card" style="margin-top: 0;">
+        <div class="card-header-row">
+            <div>
+                <h3>My Resume</h3>
+                <p>Upload a clear image of your resume so the Ollama vision model can read it.</p>
+            </div>
+        </div>
+
+        <div class="dropzone" id="resumeDropzone" role="button" tabindex="0" aria-label="Upload resume image">
+            <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+            </div>
+            <h4>Click to choose a resume image or drag &amp; drop</h4>
+            <p>Supported formats: PNG, JPG, JPEG, WEBP (for Ollama vision model)</p>
+            <input id="resumeFile" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="sr-only">
+        </div>
+
+        <div class="file-pill hidden" id="resumeFilePill">
+            <span id="resumeFileName">No file selected</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearResumeBtn">Remove</button>
+        </div>
+        <div class="resume-preview-box hidden" id="resumePreviewBox">
+            <img id="resumePreviewImg" src="" alt="Uploaded resume preview">
+        </div>
+    </section>
+
+</div>
+
+<!-- ============ MODAL: EDUCATION ============ -->
+<div class="j360-modal-backdrop hidden" id="educationModal" role="dialog" aria-modal="true" aria-labelledby="eduModalTitle">
+    <form class="j360-modal" id="educationForm">
+        <div class="j360-modal-header">
+            <h3 id="eduModalTitle">Add Education</h3>
+            <button type="button" class="li-icon-btn modal-close" data-close="educationModal" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="j360-modal-body">
+            <input type="hidden" id="eduId">
+            <div class="form-group">
+                <label class="form-label" for="eduSchool">School / University *</label>
+                <input id="eduSchool" type="text" class="form-control" placeholder="e.g. Gujarat Technological University" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="eduDegree">Degree *</label>
+                    <input id="eduDegree" type="text" class="form-control" placeholder="e.g. B.Tech" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="eduField">Field of Study</label>
+                    <input id="eduField" type="text" class="form-control" placeholder="e.g. Computer Engineering">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="eduStart">Start Date *</label>
+                    <input id="eduStart" type="month" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="eduEnd">End Date (or expected)</label>
+                    <input id="eduEnd" type="month" class="form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="eduGrade">Grade</label>
+                <input id="eduGrade" type="text" class="form-control" placeholder="e.g. 8.6 CGPA or 92%">
+            </div>
+        </div>
+        <div class="j360-modal-footer">
+            <button type="button" class="btn btn-secondary modal-close" data-close="educationModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- ============ MODAL: EXPERIENCE ============ -->
+<div class="j360-modal-backdrop hidden" id="experienceModal" role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <form class="j360-modal" id="experienceForm">
+        <div class="j360-modal-header">
+            <h3 id="expModalTitle">Add Experience</h3>
+            <button type="button" class="li-icon-btn modal-close" data-close="experienceModal" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="j360-modal-body">
+            <input type="hidden" id="expId">
+            <div class="form-group">
+                <label class="form-label" for="expTitle">Job Title *</label>
+                <input id="expTitle" type="text" class="form-control" placeholder="e.g. Python Developer Intern" required>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="expOrg">Organization *</label>
+                    <input id="expOrg" type="text" class="form-control" placeholder="e.g. Acme Tech" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="expLocation">Location</label>
+                    <input id="expLocation" type="text" class="form-control" placeholder="e.g. Ahmedabad, India">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="expStart">Start Date *</label>
+                    <input id="expStart" type="month" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="expEnd">End Date</label>
+                    <input id="expEnd" type="month" class="form-control">
+                </div>
+            </div>
+            <label class="checkbox-row">
+                <input id="expCurrent" type="checkbox">
+                <span>I am currently working in this role (Present)</span>
+            </label>
+            <div class="form-group">
+                <label class="form-label" for="expDescription">Description</label>
+                <textarea id="expDescription" class="form-control" rows="4" placeholder="Summarize your responsibilities, tech stack, and measurable impact..."></textarea>
+            </div>
+        </div>
+        <div class="j360-modal-footer">
+            <button type="button" class="btn btn-secondary modal-close" data-close="experienceModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- ============ MODAL: SKILL ============ -->
+<div class="j360-modal-backdrop hidden" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle">
+    <form class="j360-modal" id="skillForm" style="max-width: 440px;">
+        <div class="j360-modal-header">
+            <h3 id="skillModalTitle">Add Skill</h3>
+            <button type="button" class="li-icon-btn modal-close" data-close="skillModal" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="j360-modal-body">
+            <input type="hidden" id="skillId">
+            <div class="form-group">
+                <label class="form-label" for="skillName">Skill Name *</label>
+                <input id="skillName" type="text" class="form-control" placeholder="e.g. PyTorch, Docker, REST APIs" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="skillLevel">Proficiency Level</label>
+                <select id="skillLevel" class="form-control">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                </select>
+            </div>
+        </div>
+        <div class="j360-modal-footer">
+            <button type="button" class="btn btn-secondary modal-close" data-close="skillModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- ============ MODAL: LANGUAGE ============ -->
+<div class="j360-modal-backdrop hidden" id="languageModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+    <form class="j360-modal" id="languageForm" style="max-width: 440px;">
+        <div class="j360-modal-header">
+            <h3 id="langModalTitle">Add Language</h3>
+            <button type="button" class="li-icon-btn modal-close" data-close="languageModal" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="j360-modal-body">
+            <input type="hidden" id="langId">
+            <div class="form-group">
+                <label class="form-label" for="langName">Language *</label>
+                <input id="langName" type="text" class="form-control" placeholder="e.g. English, Hindi, Spanish" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="langProficiency">Proficiency</label>
+                <select id="langProficiency" class="form-control">
+                    <option value="Elementary">Elementary</option>
+                    <option value="Limited Working">Limited Working</option>
+                    <option value="Professional Working" selected>Professional Working</option>
+                    <option value="Full Professional">Full Professional</option>
+                    <option value="Native or Bilingual">Native or Bilingual</option>
+                </select>
+            </div>
+        </div>
+        <div class="j360-modal-footer">
+            <button type="button" class="btn btn-secondary modal-close" data-close="languageModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const state = {{ user | tojson }};
+        state.education = state.education || [];
+        state.experience = state.experience || [];
+        state.skills = state.skills || [];
+        state.languages = state.languages || [];
+
+        const EDIT_SVG =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>';
+        const TRASH_SVG =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>' +
+            '<path d="M10 11v6"></path><path d="M14 11v6"></path></svg>';
+        const EDU_SVG =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path></svg>';
+        const EXP_SVG =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>';
+        const LANG_SVG =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path>' +
+            '<path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>';
+
+        async function apiJson(url, options) {
+            const res = await fetch(url, options);
+            if (res.status === 401) {
+                window.location.href = "/login";
+                throw new Error("Please sign in first.");
+            }
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.detail || "Request failed.");
+            }
+            return data;
+        }
+
+        function formatMonth(val) {
+            if (!val) return "";
+            const parts = String(val).split("-");
+            if (parts.length < 2) return val;
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const m = Number(parts[1]) - 1;
+            return (months[m] || parts[1]) + " " + parts[0];
+        }
+
+        function formatRange(start, end, isCurrent) {
+            const s = formatMonth(start);
+            const e = isCurrent ? "Present" : formatMonth(end);
+            if (s && e) return s + " - " + e;
+            return s || e || "";
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove("hidden");
+            const firstInput = el.querySelector("input:not([type=hidden]), textarea, select");
+            if (firstInput) setTimeout(function () { firstInput.focus(); }, 30);
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+
+        document.querySelectorAll(".modal-close").forEach(function (btn) {
+            btn.addEventListener("click", function () { closeModal(btn.dataset.close); });
+        });
+        document.querySelectorAll(".j360-modal-backdrop").forEach(function (backdrop) {
+            backdrop.addEventListener("click", function (e) {
+                if (e.target === backdrop) backdrop.classList.add("hidden");
+            });
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                document.querySelectorAll(".j360-modal-backdrop:not(.hidden)").forEach(function (m) {
+                    m.classList.add("hidden");
+                });
+            }
+        });
+
+        // Personal Info sync
+        const fullName = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const phone = document.getElementById("phone");
+        const locationInput = document.getElementById("location");
+        const headline = document.getElementById("headline");
+        const about = document.getElementById("about");
+
+        function syncBanner() {
+            document.getElementById("bannerName").textContent = fullName.value.trim() || "Your Name";
+            document.getElementById("bannerHeadline").textContent = headline.value.trim() || "Add a professional headline";
+            document.getElementById("bannerLocation").textContent = locationInput.value.trim() || "Add location";
+            document.getElementById("bannerEmail").textContent = email.value.trim() || "Add email";
+            document.getElementById("bannerPhone").textContent = phone.value.trim() || "Add phone";
+            updateCompletion();
+        }
+
+        function updateCompletion() {
+            const checks = [
+                fullName.value.trim().length > 0,
+                email.value.trim().length > 0,
+                phone.value.trim().length > 0,
+                locationInput.value.trim().length > 0,
+                headline.value.trim().length > 0,
+                about.value.trim().length > 0,
+                state.education.length > 0,
+                state.experience.length > 0,
+                state.skills.length > 0,
+                state.languages.length > 0,
+                Boolean(state.resume && state.resume.resume_image_path)
+            ];
+            const pct = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+            document.getElementById("completionPct").textContent = pct + "%";
+            document.getElementById("completionBar").style.width = pct + "%";
+            document.getElementById("completionHint").textContent =
+                pct === 100 ? "Profile complete!" : "Upload a resume image & fill sections to reach 100%.";
+        }
+
+        [fullName, phone, locationInput, headline, about].forEach(function (el) {
+            el.addEventListener("input", syncBanner);
+        });
+
+        document.getElementById("profileForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById("saveProfileBtn");
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+                const res = await apiJson("/api/profile", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        full_name: fullName.value.trim(),
+                        phone_number: phone.value.trim(),
+                        location: locationInput.value.trim(),
+                        professional_headline: headline.value.trim(),
+                        about_me: about.value.trim()
+                    })
+                });
+                syncBanner();
+                if (typeof window.updateTopbarProfile === "function") {
+                    window.updateTopbarProfile(res.profile || {
+                        full_name: fullName.value.trim(),
+                        professional_headline: headline.value.trim(),
+                        email: (state && state.email) || ""
+                    });
+                }
+                window.showToast("Personal information saved to MySQL.", "success");
+            } catch (err) {
+                window.showToast(err.message, "warning");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Save Personal Info";
+            }
+        });
+
+        // Avatar upload
+        document.getElementById("profileImage").addEventListener("change", async function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const fd = new FormData();
+            fd.append("file", file);
+            try {
+                const data = await apiJson("/api/profile/avatar", { method: "POST", body: fd });
+                document.getElementById("profilePreview").src = data.profile_image_path + "?t=" + Date.now();
+                if (typeof window.updateTopbarProfile === "function") {
+                    window.updateTopbarProfile({
+                        full_name: fullName.value.trim(),
+                        professional_headline: headline.value.trim(),
+                        email: (state && state.email) || "",
+                        profile_image_path: data.profile_image_path
+                    });
+                }
+                window.showToast("Profile photo saved to MySQL.", "success");
+            } catch (err) {
+                window.showToast(err.message, "warning");
+            }
+        });
+
+        function makeActions(onEdit, onDelete, label) {
+            const wrap = document.createElement("div");
+            wrap.className = "li-entry-actions";
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "li-icon-btn";
+            editBtn.title = "Edit " + label;
+            editBtn.setAttribute("aria-label", "Edit " + label);
+            editBtn.innerHTML = EDIT_SVG;
+            editBtn.addEventListener("click", onEdit);
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "li-icon-btn danger";
+            delBtn.title = "Delete " + label;
+            delBtn.setAttribute("aria-label", "Delete " + label);
+            delBtn.innerHTML = TRASH_SVG;
+            delBtn.addEventListener("click", onDelete);
+
+            wrap.appendChild(editBtn);
+            wrap.appendChild(delBtn);
+            return wrap;
+        }
+
+        // ============ EDUCATION ============
+        let editingEdu = null;
+        function renderEducation() {
+            const container = document.getElementById("educationList");
+            container.innerHTML = "";
+            if (!state.education.length) {
+                container.innerHTML = '<div class="li-empty">No education added yet. Click + to add your school or university.</div>';
+                return;
+            }
+            state.education.forEach(function (item) {
+                const row = document.createElement("div");
+                row.className = "li-entry";
+                const icon = document.createElement("div");
+                icon.className = "li-entry-icon edu";
+                icon.innerHTML = EDU_SVG;
+
+                const body = document.createElement("div");
+                body.className = "li-entry-body";
+                const h4 = document.createElement("h4");
+                h4.textContent = item.edu_school;
+                body.appendChild(h4);
+
+                const degreeLine = [item.edu_degree, item.edu_field_of_study].filter(Boolean).join(", ");
+                if (degreeLine) {
+                    const sub = document.createElement("p");
+                    sub.className = "li-entry-sub";
+                    sub.textContent = degreeLine;
+                    body.appendChild(sub);
+                }
+
+                const range = formatRange(item.edu_start_date, item.edu_end_date, false);
+                if (range) {
+                    const meta = document.createElement("p");
+                    meta.className = "li-entry-meta";
+                    meta.textContent = range;
+                    body.appendChild(meta);
+                }
+                if (item.edu_grade) {
+                    const grade = document.createElement("p");
+                    grade.className = "li-entry-meta";
+                    grade.textContent = "Grade: " + item.edu_grade;
+                    body.appendChild(grade);
+                }
+
+                const actions = makeActions(
+                    function () { openEduModal(item); },
+                    async function () {
+                        try {
+                            await apiJson("/api/profile/education", {
+                                method: "DELETE",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    edu_school: item.edu_school,
+                                    edu_degree: item.edu_degree,
+                                    edu_start_date: item.edu_start_date
+                                })
+                            });
+                            const idx = state.education.indexOf(item);
+                            if (idx > -1) state.education.splice(idx, 1);
+                            renderEducation();
+                            updateCompletion();
+                            window.showToast("Education deleted from MySQL.");
+                        } catch (err) { window.showToast(err.message, "warning"); }
+                    },
+                    item.edu_school
+                );
+
+                row.appendChild(icon);
+                row.appendChild(body);
+                row.appendChild(actions);
+                container.appendChild(row);
+            });
+        }
+
+        function openEduModal(item) {
+            editingEdu = item ? {
+                edu_school: item.edu_school,
+                edu_degree: item.edu_degree,
+                edu_start_date: item.edu_start_date
+            } : null;
+            document.getElementById("eduModalTitle").textContent = item ? "Edit Education" : "Add Education";
+            document.getElementById("eduSchool").value = item ? item.edu_school : "";
+            document.getElementById("eduDegree").value = item ? item.edu_degree : "";
+            document.getElementById("eduField").value = item ? (item.edu_field_of_study || "") : "";
+            document.getElementById("eduStart").value = item ? (item.edu_start_date || "") : "";
+            document.getElementById("eduEnd").value = item ? (item.edu_end_date || "") : "";
+            document.getElementById("eduGrade").value = item ? (item.edu_grade || "") : "";
+            openModal("educationModal");
+        }
+
+        document.getElementById("addEducationBtn").addEventListener("click", function () { openEduModal(null); });
+        document.getElementById("educationForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const entry = {
+                edu_school: document.getElementById("eduSchool").value.trim(),
+                edu_degree: document.getElementById("eduDegree").value.trim(),
+                edu_field_of_study: document.getElementById("eduField").value.trim(),
+                edu_start_date: document.getElementById("eduStart").value,
+                edu_end_date: document.getElementById("eduEnd").value || null,
+                edu_grade: document.getElementById("eduGrade").value.trim()
+            };
+            try {
+                if (editingEdu) {
+                    const data = await apiJson("/api/profile/education", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ original: editingEdu, data: entry })
+                    });
+                    const idx = state.education.findIndex(function (x) {
+                        return x.edu_school === editingEdu.edu_school &&
+                            x.edu_degree === editingEdu.edu_degree &&
+                            x.edu_start_date === editingEdu.edu_start_date;
+                    });
+                    if (idx > -1) state.education[idx] = data.item;
+                } else {
+                    const data = await apiJson("/api/profile/education", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(entry)
+                    });
+                    state.education.unshift(data.item);
+                }
+                editingEdu = null;
+                renderEducation();
+                updateCompletion();
+                closeModal("educationModal");
+                window.showToast("Education saved to MySQL.", "success");
+            } catch (err) { window.showToast(err.message, "warning"); }
+        });
+
+        // ============ EXPERIENCE ============
+        let editingExp = null;
+        const expCurrent = document.getElementById("expCurrent");
+        const expEnd = document.getElementById("expEnd");
+        expCurrent.addEventListener("change", function () {
+            expEnd.disabled = expCurrent.checked;
+            if (expCurrent.checked) expEnd.value = "";
+        });
+
+        function renderExperience() {
+            const container = document.getElementById("experienceList");
+            container.innerHTML = "";
+            if (!state.experience.length) {
+                container.innerHTML = '<div class="li-empty">No experience added yet. Click + to add an internship, job, or role.</div>';
+                return;
+            }
+            state.experience.forEach(function (item) {
+                const row = document.createElement("div");
+                row.className = "li-entry";
+                const icon = document.createElement("div");
+                icon.className = "li-entry-icon";
+                icon.innerHTML = EXP_SVG;
+
+                const body = document.createElement("div");
+                body.className = "li-entry-body";
+                const h4 = document.createElement("h4");
+                h4.textContent = item.exp_job_title;
+                body.appendChild(h4);
+
+                const sub = document.createElement("p");
+                sub.className = "li-entry-sub";
+                sub.textContent = item.exp_organization;
+                body.appendChild(sub);
+
+                const range = formatRange(item.exp_start_date, item.exp_end_date, item.exp_is_current);
+                const metaParts = [range, item.exp_location].filter(Boolean).join(" \u00B7 ");
+                if (metaParts) {
+                    const meta = document.createElement("p");
+                    meta.className = "li-entry-meta";
+                    meta.textContent = metaParts;
+                    body.appendChild(meta);
+                }
+                if (item.exp_description) {
+                    const desc = document.createElement("p");
+                    desc.className = "li-entry-desc";
+                    desc.textContent = item.exp_description;
+                    body.appendChild(desc);
+                }
+
+                const actions = makeActions(
+                    function () { openExpModal(item); },
+                    async function () {
+                        try {
+                            await apiJson("/api/profile/experience", {
+                                method: "DELETE",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    exp_job_title: item.exp_job_title,
+                                    exp_organization: item.exp_organization,
+                                    exp_start_date: item.exp_start_date
+                                })
+                            });
+                            const idx = state.experience.indexOf(item);
+                            if (idx > -1) state.experience.splice(idx, 1);
+                            renderExperience();
+                            updateCompletion();
+                            window.showToast("Experience deleted from MySQL.");
+                        } catch (err) { window.showToast(err.message, "warning"); }
+                    },
+                    item.exp_job_title
+                );
+
+                row.appendChild(icon);
+                row.appendChild(body);
+                row.appendChild(actions);
+                container.appendChild(row);
+            });
+        }
+
+        function openExpModal(item) {
+            editingExp = item ? {
+                exp_job_title: item.exp_job_title,
+                exp_organization: item.exp_organization,
+                exp_start_date: item.exp_start_date
+            } : null;
+            document.getElementById("expModalTitle").textContent = item ? "Edit Experience" : "Add Experience";
+            document.getElementById("expTitle").value = item ? item.exp_job_title : "";
+            document.getElementById("expOrg").value = item ? item.exp_organization : "";
+            document.getElementById("expLocation").value = item ? (item.exp_location || "") : "";
+            document.getElementById("expStart").value = item ? (item.exp_start_date || "") : "";
+            expCurrent.checked = Boolean(item && item.exp_is_current);
+            expEnd.disabled = expCurrent.checked;
+            expEnd.value = (item && !item.exp_is_current) ? (item.exp_end_date || "") : "";
+            document.getElementById("expDescription").value = item ? (item.exp_description || "") : "";
+            openModal("experienceModal");
+        }
+
+        document.getElementById("addExperienceBtn").addEventListener("click", function () { openExpModal(null); });
+        document.getElementById("experienceForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const entry = {
+                exp_job_title: document.getElementById("expTitle").value.trim(),
+                exp_organization: document.getElementById("expOrg").value.trim(),
+                exp_location: document.getElementById("expLocation").value.trim(),
+                exp_start_date: document.getElementById("expStart").value,
+                exp_end_date: expCurrent.checked ? null : (expEnd.value || null),
+                exp_is_current: expCurrent.checked,
+                exp_description: document.getElementById("expDescription").value.trim()
+            };
+            try {
+                if (editingExp) {
+                    const data = await apiJson("/api/profile/experience", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ original: editingExp, data: entry })
+                    });
+                    const idx = state.experience.findIndex(function (x) {
+                        return x.exp_job_title === editingExp.exp_job_title &&
+                            x.exp_organization === editingExp.exp_organization &&
+                            x.exp_start_date === editingExp.exp_start_date;
+                    });
+                    if (idx > -1) state.experience[idx] = data.item;
+                } else {
+                    const data = await apiJson("/api/profile/experience", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(entry)
+                    });
+                    state.experience.unshift(data.item);
+                }
+                editingExp = null;
+                renderExperience();
+                updateCompletion();
+                closeModal("experienceModal");
+                window.showToast("Experience saved to MySQL.", "success");
+            } catch (err) { window.showToast(err.message, "warning"); }
+        });
+
+        // ============ SKILLS ============
+        let editingSkillName = null;
+        function renderSkills() {
+            const container = document.getElementById("skillList");
+            container.innerHTML = "";
+            if (!state.skills.length) {
+                container.innerHTML = '<div class="li-empty">No skills added yet. Click + to add your key skills.</div>';
+                return;
+            }
+            const grid = document.createElement("div");
+            grid.className = "li-skill-grid";
+            state.skills.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "li-skill-card";
+                const textWrap = document.createElement("div");
+                const strong = document.createElement("strong");
+                strong.textContent = item.skill_name;
+                textWrap.appendChild(strong);
+                if (item.skill_level) {
+                    const small = document.createElement("small");
+                    small.textContent = " \u00B7 " + item.skill_level;
+                    textWrap.appendChild(small);
+                }
+                const actions = makeActions(
+                    function () { openSkillModal(item); },
+                    async function () {
+                        try {
+                            await apiJson("/api/profile/skills", {
+                                method: "DELETE",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ skill_name: item.skill_name })
+                            });
+                            state.skills = state.skills.filter(function (x) { return x.skill_name !== item.skill_name; });
+                            renderSkills();
+                            updateCompletion();
+                            window.showToast("Skill deleted from MySQL.");
+                        } catch (err) { window.showToast(err.message, "warning"); }
+                    },
+                    item.skill_name
+                );
+                card.appendChild(textWrap);
+                card.appendChild(actions);
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+        }
+
+        function openSkillModal(item) {
+            editingSkillName = item ? item.skill_name : null;
+            document.getElementById("skillModalTitle").textContent = item ? "Edit Skill" : "Add Skill";
+            document.getElementById("skillName").value = item ? item.skill_name : "";
+            document.getElementById("skillLevel").value = item ? (item.skill_level || "Intermediate") : "Intermediate";
+            openModal("skillModal");
+        }
+
+        document.getElementById("addSkillBtn").addEventListener("click", function () { openSkillModal(null); });
+        document.getElementById("skillForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const skillName = document.getElementById("skillName").value.trim();
+            const skillLevel = document.getElementById("skillLevel").value;
+            try {
+                if (editingSkillName) {
+                    const data = await apiJson("/api/profile/skills", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            original_skill_name: editingSkillName,
+                            skill_name: skillName,
+                            skill_level: skillLevel
+                        })
+                    });
+                    const idx = state.skills.findIndex(function (x) { return x.skill_name === editingSkillName; });
+                    if (idx > -1) state.skills[idx] = data.item;
+                } else {
+                    const data = await apiJson("/api/profile/skills", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ skill_name: skillName, skill_level: skillLevel })
+                    });
+                    state.skills.push(data.item);
+                }
+                editingSkillName = null;
+                renderSkills();
+                updateCompletion();
+                closeModal("skillModal");
+                window.showToast("Skill saved to MySQL.", "success");
+            } catch (err) { window.showToast(err.message, "warning"); }
+        });
+
+        // ============ LANGUAGES ============
+        let editingLangName = null;
+        function renderLanguages() {
+            const container = document.getElementById("languageList");
+            container.innerHTML = "";
+            if (!state.languages.length) {
+                container.innerHTML = '<div class="li-empty">No languages added yet. Click + to add a language.</div>';
+                return;
+            }
+            state.languages.forEach(function (item) {
+                const row = document.createElement("div");
+                row.className = "li-entry";
+                const icon = document.createElement("div");
+                icon.className = "li-entry-icon";
+                icon.innerHTML = LANG_SVG;
+
+                const body = document.createElement("div");
+                body.className = "li-entry-body";
+                const h4 = document.createElement("h4");
+                h4.textContent = item.language_name;
+                const meta = document.createElement("p");
+                meta.className = "li-entry-meta";
+                meta.textContent = item.language_proficiency || "";
+                body.appendChild(h4);
+                body.appendChild(meta);
+
+                const actions = makeActions(
+                    function () { openLangModal(item); },
+                    async function () {
+                        try {
+                            await apiJson("/api/profile/languages", {
+                                method: "DELETE",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ language_name: item.language_name })
+                            });
+                            state.languages = state.languages.filter(function (x) { return x.language_name !== item.language_name; });
+                            renderLanguages();
+                            updateCompletion();
+                            window.showToast("Language deleted from MySQL.");
+                        } catch (err) { window.showToast(err.message, "warning"); }
+                    },
+                    item.language_name
+                );
+
+                row.appendChild(icon);
+                row.appendChild(body);
+                row.appendChild(actions);
+                container.appendChild(row);
+            });
+        }
+
+        function openLangModal(item) {
+            editingLangName = item ? item.language_name : null;
+            document.getElementById("langModalTitle").textContent = item ? "Edit Language" : "Add Language";
+            document.getElementById("langName").value = item ? item.language_name : "";
+            document.getElementById("langProficiency").value = item ? (item.language_proficiency || "Professional Working") : "Professional Working";
+            openModal("languageModal");
+        }
+
+        document.getElementById("addLanguageBtn").addEventListener("click", function () { openLangModal(null); });
+        document.getElementById("languageForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const langName = document.getElementById("langName").value.trim();
+            const langProf = document.getElementById("langProficiency").value;
+            try {
+                if (editingLangName) {
+                    const data = await apiJson("/api/profile/languages", {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            original_language_name: editingLangName,
+                            language_name: langName,
+                            language_proficiency: langProf
+                        })
+                    });
+                    const idx = state.languages.findIndex(function (x) { return x.language_name === editingLangName; });
+                    if (idx > -1) state.languages[idx] = data.item;
+                } else {
+                    const data = await apiJson("/api/profile/languages", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ language_name: langName, language_proficiency: langProf })
+                    });
+                    state.languages.push(data.item);
+                }
+                editingLangName = null;
+                renderLanguages();
+                updateCompletion();
+                closeModal("languageModal");
+                window.showToast("Language saved to MySQL.", "success");
+            } catch (err) { window.showToast(err.message, "warning"); }
+        });
+
+        // ============ RESUME IMAGE DROPZONE ============
+        const dropzone = document.getElementById("resumeDropzone");
+        const resumeInput = document.getElementById("resumeFile");
+        const pill = document.getElementById("resumeFilePill");
+        const fileName = document.getElementById("resumeFileName");
+        const previewBox = document.getElementById("resumePreviewBox");
+        const previewImg = document.getElementById("resumePreviewImg");
+        const allowedResumeTypes = ["image/png", "image/jpeg", "image/webp"];
+
+        function renderResume() {
+            if (state.resume && state.resume.resume_image_path) {
+                previewImg.src = state.resume.resume_image_path;
+                previewBox.classList.remove("hidden");
+                fileName.textContent = state.resume.resume_file_name;
+                pill.classList.remove("hidden");
+            } else {
+                previewImg.removeAttribute("src");
+                previewBox.classList.add("hidden");
+                pill.classList.add("hidden");
+            }
+            updateCompletion();
+        }
+
+        async function uploadResumeFile(file) {
+            if (!file) return;
+            const extOk = /\.(png|jpe?g|webp)$/i.test(file.name);
+            if (!allowedResumeTypes.includes(file.type) && !extOk) {
+                resumeInput.value = "";
+                window.showToast("Please upload a resume image (PNG, JPG, JPEG, or WEBP) for the Ollama model.", "warning");
+                return;
+            }
+            const fd = new FormData();
+            fd.append("file", file);
+            try {
+                const data = await apiJson("/api/profile/resume", { method: "POST", body: fd });
+                state.resume = data.item;
+                renderResume();
+                window.showToast("Resume image saved to MySQL.", "success");
+            } catch (err) {
+                window.showToast(err.message, "warning");
+            }
+        }
+
+        dropzone.addEventListener("click", function () { resumeInput.click(); });
+        dropzone.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); resumeInput.click(); }
+        });
+        resumeInput.addEventListener("change", function () { uploadResumeFile(resumeInput.files[0]); });
+        ["dragover", "dragenter"].forEach(function (ev) {
+            dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.add("dragover"); });
+        });
+        ["dragleave", "drop"].forEach(function (ev) {
+            dropzone.addEventListener(ev, function (e) { e.preventDefault(); dropzone.classList.remove("dragover"); });
+        });
+        dropzone.addEventListener("drop", function (e) { uploadResumeFile(e.dataTransfer.files[0]); });
+
+        document.getElementById("clearResumeBtn").addEventListener("click", async function () {
+            if (!state.resume || !state.resume.resume_image_path) {
+                resumeInput.value = "";
+                state.resume = null;
+                renderResume();
+                return;
+            }
+            try {
+                await apiJson("/api/profile/resume", {
+                    method: "DELETE",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ resume_image_path: state.resume.resume_image_path })
+                });
+                resumeInput.value = "";
+                state.resume = null;
+                renderResume();
+                window.showToast("Resume removed from MySQL.");
+            } catch (err) {
+                window.showToast(err.message, "warning");
+            }
+        });
+
+        renderEducation();
+        renderExperience();
+        renderSkills();
+        renderLanguages();
+        renderResume();
+        syncBanner();
+    })();
+</script>
+{% endblock %}
